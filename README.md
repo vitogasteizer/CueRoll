@@ -3,7 +3,7 @@
 **Credits roll, teleprompter and sentence-by-sentence subtitles in a single HTML file.**
 No install, no server, no dependencies. Open it in a browser, paste your text and present.
 
-[Live demo](https://YOUR-USERNAME.github.io/cueroll/) · [ქართული](README.ka.md)
+[Live demo](https://vitogasteizer.github.io/cueroll/) · [ქართული](README.ka.md)
 
 Built for talks and projector use: bright, clean setup screen, distraction-free full-screen output.
 
@@ -66,17 +66,6 @@ Tip: keep formatting inside a single `[ ]` simple. A sentence that spans several
 **Online:** open the GitHub Pages link above.
 
 **Locally:** download `index.html` and double-click it. It works offline.
-
-## Deploy to GitHub Pages
-
-1. Create a new public repository, for example `cueroll`.
-2. Upload `index.html`, `README.md` and `README.ka.md` (the file must be named exactly `index.html`).
-3. Open **Settings → Pages**.
-4. Under **Build and deployment** choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-5. After a minute the site is live at `https://YOUR-USERNAME.github.io/cueroll/`.
-6. Replace `YOUR-USERNAME` in the demo link above with your GitHub username.
-
-GitHub Pages serves over HTTPS, which Wake Lock and full screen need to work reliably.
 
 ## Browser support
 
