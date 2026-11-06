@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>CueRoll · ტიტრები, ტელეპრომპტერი, სუბტიტრები</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--line:#e6e8f0;--line-2:#d9dde8;--txt:#0f1320;--muted:#5d6578;--accent:#4f46e5;--accent-d:#4338ca;--soft:#eef0ff;--r:12px;--r-sm:8px;--stage-bg:#000}
@@ -54,7 +55,7 @@ kbd{background:#f1f3f9;border:1px solid var(--line);border-radius:6px;padding:2p
 #credits::-webkit-scrollbar{display:none}
 #inner{white-space:pre-wrap;overflow-wrap:break-word}
 .mode-credits #inner{padding:100vh 5vw 30vh}
-.mode-sentence #inner{padding:40vh 8vw}
+.mode-sentence #inner,.mode-paragraph #inner{padding:40vh 8vw}
 .sentence{opacity:.2;transition:opacity var(--exit,.3s),color var(--exit,.3s),text-shadow var(--exit,.3s)}
 .fade{position:absolute;left:0;right:0;height:120px;pointer-events:none;z-index:2;display:none}
 .fade.on{display:block}
@@ -78,12 +79,77 @@ kbd{background:#f1f3f9;border:1px solid var(--line);border-radius:6px;padding:2p
 #monInner{position:absolute;left:0;right:0;top:0;white-space:pre-wrap;overflow-wrap:break-word;transition:transform .45s ease}
 .mon-note{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}
 @media(max-width:1280px){.screen{flex-direction:column;align-items:center}#monitor{order:-1;position:static;width:min(820px,100%)}.card{flex:none;width:min(820px,100%)}}
+#prog{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:3;display:none}
+#prog i{display:block;height:100%;width:0}
+#toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(15,19,32,.85);color:#fff;font-size:15px;padding:8px 16px;border-radius:var(--r-sm);opacity:0;pointer-events:none;transition:opacity .2s}
+#drop{border:1.5px dashed var(--line-2);border-radius:var(--r);padding:20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:14px;transition:border-color .15s,background .15s}
+#drop.over{border-color:var(--accent);background:var(--soft)}#drop button{height:34px;margin-top:6px}
+#pdfCard{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft);margin-bottom:14px;font-size:14px}
+#pdfCard[hidden]{display:none}#pdfName{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pdfCard button{height:32px}
+input[type=number]{width:100%;height:44px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--txt)}
+input[type=number]:focus{outline:none;border-color:var(--accent);background:var(--soft)}
+#editor p,#inner p,#monInner p{margin:0 0 1em}#editor h1,#editor h2,#editor h3{margin:.4em 0}
+.pp{position:relative;background:#fff;overflow:hidden}
+#srcList{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.src{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;background:#fff}
+.src.on{border-color:var(--accent);background:var(--soft)}
+.src b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px}
+.src small{color:var(--muted)}.src button{height:30px;min-width:30px;padding:0 8px;font-size:13px}
+#sw{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:7;display:none;gap:6px;padding:6px;background:rgba(15,19,32,.88);border-radius:12px;opacity:0;transition:opacity .25s;max-width:92vw;overflow:auto}
+#sw.on{display:flex}#sw:hover{opacity:1!important}
+#sw button{height:32px;padding:0 12px;font-size:13px;background:transparent;border:0;color:#cfd5e6;border-radius:8px;white-space:nowrap}
+#sw button:hover{background:rgba(255,255,255,.12)}#sw button.cur{background:var(--accent);color:#fff}
+.sl{position:absolute;inset:0;align-items:center;justify-content:center}
+.mode-slides #credits{overflow:hidden}
+input[type=number]{width:100%;height:44px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--txt)}
+input[type=number]:focus{outline:none;border-color:var(--accent);background:var(--soft)}
+#pwaBar{display:flex;align-items:center;gap:14px;margin:-12px 0 22px;font-size:13px;color:var(--muted)}
+#installBtn{height:36px;background:var(--accent);border-color:var(--accent);color:#fff}#installBtn:hover{background:var(--accent-d)}
+#clock{position:fixed;left:16px;bottom:14px;z-index:3;display:none;padding:7px 11px;border-radius:8px;background:rgba(15,19,32,.6);color:#e9ecf5;font:600 13px ui-monospace,Consolas,monospace}
+#blk{position:fixed;inset:0;background:#000;z-index:9;display:none}#blk.on{display:block}
+.sec{font-weight:700;font-size:1.15em}
+#secPanel{position:fixed;left:16px;top:70px;z-index:7;max-height:70vh;overflow:auto;display:none;flex-direction:column;gap:4px;padding:8px;background:rgba(15,19,32,.92);border-radius:12px;min-width:220px}
+#secPanel.on{display:flex}
+#secPanel button{height:34px;padding:0 12px;font-size:13px;background:transparent;border:0;color:#e9ecf5;border-radius:8px;text-align:left}
+#secPanel button:hover{background:rgba(255,255,255,.14)}
+#dimT,#dimB{position:fixed;left:0;right:0;z-index:2;pointer-events:none;display:none;background:color-mix(in srgb,var(--stage-bg) 84%,transparent)}
+#dimT{top:0}#dimB{bottom:0}
+#projBar{display:flex;align-items:center;gap:10px;margin:0 0 22px}
+#projBar .pl{font-size:13px;font-weight:600;color:var(--muted)}#projBar select{flex:1;min-width:0}
+.menuwrap{position:relative}#projMenuBtn{width:44px;height:44px;padding:0;font-size:22px;line-height:1}
+#projMenu{position:absolute;right:0;top:50px;z-index:20;min-width:300px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r);padding:6px}
+#projMenu button{display:flex;align-items:center;gap:10px;width:100%;height:40px;border:0;background:transparent;text-align:left;font-weight:500;border-radius:var(--r-sm)}
+#projMenu button:hover{background:var(--soft)}#projMenu .ic{width:20px;text-align:center}#projMenu .danger{color:#c0392b}
+#projMenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+#projBar .lg{font-size:18px;margin-right:-4px}#projBar #langSel{flex:none;width:auto;height:44px;font-size:14px}
+@media(max-width:620px){#projBar{flex-wrap:wrap}#projBar .pl{display:none}}
+.btnrow{display:flex;gap:8px}.btnrow button{height:44px;flex:1}
+
+#dlg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(15,19,32,.45)}
+#dlg .box{width:min(420px,90vw);background:#fff;border:1px solid var(--line-2);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}
+#dlgMsg{font-size:15px;line-height:1.5;white-space:pre-wrap}#dlgIn{height:44px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 12px;font:inherit}
+#dlg .btns{display:flex;justify-content:flex-end;gap:8px}#dlg .btns button{height:40px}#dlg .btns .primary{width:auto;height:40px;margin:0;font-size:14px;padding:0 20px}
 </style></head><body>
 <div id="setup" class="screen"><div class="card">
 <h1>🎬 ტიტრები · ტელეპრომპტერი · სუბტიტრები</h1>
 <p class="sub">დაწერეთ ან ჩასვით ტექსტი, გამოიყენეთ ფორმატირება, აირჩიეთ რეჟიმი და პარამეტრები — შემდეგ დააჭირეთ „დაწყებას“.</p>
+<div id="pwaBar"><button type="button" id="installBtn" hidden>⬇ დააინსტალირე აპლიკაციად</button><span id="netState"></span></div>
+<div id="projBar"><span class="pl">პროექტი</span><select id="projSel" title="პროექტი"></select>
+<span class="lg">🌐</span><select id="langSel" title="ენა"></select>
+<div class="menuwrap"><button type="button" id="projMenuBtn" title="პროექტის მენიუ">⋯</button>
+<div id="projMenu" hidden>
+<button type="button" id="projNew"><span class="ic">＋</span>ახალი პროექტი</button>
+<button type="button" id="projDup"><span class="ic">⧉</span>დუბლირება</button>
+<button type="button" id="projRename"><span class="ic">✎</span>გადარქმევა</button>
+<button type="button" id="projDel" class="danger"><span class="ic">🗑</span>წაშლა</button>
+<hr>
+<button type="button" id="projExp"><span class="ic">⬇</span>ყველა პროექტის შენახვა ფაილად (JSON)</button>
+<button type="button" id="projImp"><span class="ic">⬆</span>პროექტების ჩატვირთვა ფაილიდან (JSON)</button>
+</div></div><input type="file" id="projFile" accept=".json,application/json" hidden></div>
 <h2 style="margin-top:0;border:0;padding-top:0">ტექსტი</h2>
-<div class="field"><span class="tip"><b>[ამ ნიშნებში]</b> ჩასმული ტექსტი ცალკე წინადადებაა. <b>{კომენტარი}</b> ჩაწერილი ტექსტი თქვენი პირადი ნოტებისთვისაა და ეკრანზე არ გამოჩნდება. [ ] ნიშნებიც არ ჩანს.</span>
+<div id="drop"><b>ჩააგდეთ ფაილები აქ</b> — Word (.docx), PowerPoint (.pptx), PDF ან .txt, რამდენიც გინდათ<br><button type="button" id="pickBtn">ან აირჩიეთ ფაილები</button><input type="file" id="fileIn" accept=".docx,.pptx,.pdf,.txt" multiple hidden></div>
+<div id="srcList" hidden></div>
+<div class="field"><span class="tip" data-ih="edtip"><b>[ამ ნიშნებში]</b> — ცალკე წინადადება · <b>{კომენტარი}</b> — დაფარული ნოტა · <b># სათაური</b> — სექცია · <b>[[პაუზა 3]]</b> — პაუზა 3 წამი</span>
 <div class="editor-wrap"><div class="toolbar" id="toolbar">
 <button type="button" data-cmd="undo" title="უკან">↶</button><button type="button" data-cmd="redo" title="წინ">↷</button><span class="sep"></span>
 <button type="button" data-cmd="bold" title="მუქი"><b>B</b></button><button type="button" data-cmd="italic" title="იტალიკი"><i>I</i></button>
@@ -98,8 +164,8 @@ kbd{background:#f1f3f9;border:1px solid var(--line);border-radius:6px;padding:2p
 <button type="button" data-cmd="removeFormat" title="ფორმატის გასუფთავება">✕</button>
 </div><div id="editor" contenteditable="true" spellcheck="false"></div></div></div>
 <h2>რეჟიმი</h2>
-<div class="seg" id="seg"><button type="button" data-v="credits"><span>ტიტრები / ტელეპრომპტერი</span><small>ვერტიკალური სქროლი</small></button><button type="button" data-v="sentence"><span>სუბტიტრები</span><small>წინადადება-წინადადებით</small></button></div>
-<select id="mode" hidden><option value="credits">ტიტრები</option><option value="sentence">სუბტიტრები</option></select>
+<div class="seg" id="seg"><button type="button" data-v="credits"><span>ტიტრები / ტელეპრომპტერი</span><small>ვერტიკალური სქროლი</small></button><button type="button" data-v="sentence"><span>სუბტიტრები</span><small>წინადადება-წინადადებით</small></button><button type="button" data-v="paragraph"><span>აბზაცები</span><small>ცარიელი ხაზით გამოყოფილი</small></button><button type="button" data-v="pdf" hidden><span>PDF</span><small>სრული დოკუმენტი</small></button></div>
+<select id="mode" hidden><option value="credits">ტიტრები</option><option value="sentence">სუბტიტრები</option><option value="paragraph">აბზაცები</option><option value="pdf">PDF</option></select>
 <h2>გარეგნობა</h2>
 <div class="grid">
 <label class="field"><span>თემა</span><select id="theme"><option value="dark">🌑 მუქი</option><option value="light">☀️ ღია (თეთრი ფონი)</option><option value="contrast">⚡ მაღალი კონტრასტი</option><option value="sepia">📜 სეპია</option><option value="night">🌌 ღამის ლურჯი</option><option value="custom">🎨 მორგებული</option></select></label>
@@ -118,9 +184,18 @@ kbd{background:#f1f3f9;border:1px solid var(--line);border-radius:6px;padding:2p
 <label class="field"><span>სიჩქარე: <b id="speedVal">80</b> px/წმ</span><input type="range" id="speed" min="10" max="300" step="5" value="80"></label>
 <label class="field"><span>სვეტები</span><select id="columns"><option value="1">1 სვეტი</option><option value="2">2 სვეტი</option><option value="3">3 სვეტი</option></select></label>
 <label class="field checkbox"><input type="checkbox" id="guideLine"><span>სახელმძღვანელო ხაზი (ტელეპრომპტერი)</span></label>
+<label class="field"><span>კითხვის ზოლი</span><select id="readBar"><option value="0">გამორთული</option><option value="1">1 ხაზი</option><option value="2">2 ხაზი</option><option value="3">3 ხაზი</option></select></label>
+<label class="field"><span>სექციების სათაურები (# სათაური)</span><select id="secShow"><option value="1">ჩანს</option><option value="0">დაფარულია</option></select></label>
+</div></div>
+<div class="mode-section" data-mode="pdf"><div class="grid">
+<label class="field"><span>გვერდის სიგანე: <b id="pdfWidthVal">70</b>%</span><input type="range" id="pdfWidth" min="30" max="100" step="5" value="70"></label>
+<label class="field"><span>საწყისი გვერდი</span><input type="number" id="pdfFrom" min="1" value="1"></label>
+<label class="field"><span>ბოლო გვერდი</span><input type="number" id="pdfTo" min="1" value="1"></label>
+<label class="field checkbox"><input type="checkbox" id="pdfInvert"><span>ფერთა ინვერსია (მუქი ფონი)</span></label>
+<label class="field checkbox"><input type="checkbox" id="pdfSlides"><span>გვერდ-გვერდ (სლაიდების რეჟიმი)</span></label>
 </div></div>
 <div class="mode-section" data-mode="sentence"><div class="grid">
-<label class="field"><span>ავტომატური გადასვლა</span><select id="autoAdvance"><option value="0">ხელით</option><option value="3">3 წამში</option><option value="5" selected>5 წამში</option><option value="8">8 წამში</option><option value="12">12 წამში</option></select></label>
+<label class="field"><span>ავტომატური გადასვლა</span><select id="autoAdvance"><option value="0">ხელით</option><option value="3">3 წამში</option><option value="5" selected>5 წამში</option><option value="8">8 წამში</option><option value="12">12 წამში</option><option value="20">20 წამში</option><option value="30">30 წამში</option></select></label>
 <label class="field"><span>წინადადებების გამოყოფა</span><select id="splitMode"><option value="auto">ავტომატური + [ ] ნიშნები</option><option value="manual">მხოლოდ [ ] ნიშნებით (დანარჩენი დაიმალება)</option></select></label>
 <label class="field"><span>შემოსვლის ეფექტი</span><select id="entryEffect"><option value="none">არცერთი</option><option value="fade">fade</option><option value="slide">გვერდიდან</option><option value="scale">გადიდება</option><option value="typewriter">ბეჭდვა</option><option value="word">სიტყვა-სიტყვით</option><option value="blur">გამოკვეთა (blur)</option><option value="up">ქვემოდან ამოსვლა</option><option value="down">ზემოდან ჩამოსვლა</option><option value="flip">გადატრიალება</option><option value="bounce">ხტუნვა (bounce)</option><option value="wave">ასო-ასო ტალღა</option><option value="karaoke">კარაოკე (ფერის შევსება)</option></select></label>
 <label class="field"><span>ეფექტის სიჩქარე</span><select id="effectDur"><option value="300">სწრაფი</option><option value="500" selected>ჩვეულებრივი</option><option value="900">ნელი</option></select></label>
@@ -129,24 +204,395 @@ kbd{background:#f1f3f9;border:1px solid var(--line);border-radius:6px;padding:2p
 <label class="field"><span>წინა წინადადების გასვლა</span><select id="exitFx"><option value="none">მყისიერად</option><option value="fade" selected>სწრაფი გაქრობა</option><option value="slow">ნელი გაქრობა</option><option value="rise">ნელა ზემოთ გაქრობა</option></select></label>
 <label class="field checkbox"><input type="checkbox" id="glow" checked><span>რბილი ანათება (glow)</span></label>
 <label class="field checkbox"><input type="checkbox" id="draw"><span>ხაზგასმის „გაწერვა“</span></label>
+<div class="field"><span>სუბტიტრების ექსპორტი</span><div class="btnrow"><button type="button" id="expSrt">SRT</button><button type="button" id="expVtt">VTT</button></div><span class="tip">დრო: გამოსვლის ხანგრძლივობიდან, ავტომატური გადასვლიდან ან კითხვის სიჩქარიდან (15 სიმბოლო/წმ).</span></div>
 
 </div></div>
 
-<p class="hint"><kbd>Space</kbd> — პაუზა / შემდეგი · <kbd>←</kbd> <kbd>→</kbd> — სიჩქარე (ტიტრები) ან წინა/შემდეგი (სუბტიტრები) · <kbd>R</kbd> — თავიდან · <kbd>F</kbd> — სრული ეკრანი · <kbd>Esc</kbd> — გასვლა · ეკრანზე დაჭერა — პაუზა/შემდეგი</p>
+<h2>დრო</h2>
+<div class="grid"><label class="field"><span>გამოსვლის ხანგრძლივობა (წუთი)</span><input type="number" id="talkMin" min="0" max="240" step="1" value="0"><span class="tip">0 — გამორთულია. სხვა შემთხვევაში სიჩქარე ან გადასვლის დრო ავტომატურად დაითვლება და ეკრანის კუთხეში გამოჩნდება საათი: „წინ ხარ“ ან „ჩამორჩები“.</span></label></div>
+<p class="hint" data-ih="hint"><kbd>Space</kbd> — პაუზა / შემდეგი · <kbd>←</kbd> <kbd>→</kbd> — სიჩქარე (ტიტრები) ან წინა/შემდეგი (სუბტიტრები) · <kbd>R</kbd> — თავიდან · <kbd>F</kbd> — სრული ეკრანი · <kbd>Esc</kbd> — გასვლა · ეკრანზე დაჭერა — პაუზა/შემდეგი · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> — დაწყება / <kbd>Enter</kbd> — პაუზა · <kbd>PgDn</kbd>/<kbd>PgUp</kbd> — კლიკერი · <kbd>B</kbd> ან <kbd>.</kbd> — შავი ეკრანი · <kbd>Tab</kbd> — შემდეგი ფაილი · <kbd>1</kbd>–<kbd>9</kbd> — ფაილზე გადასვლა · <kbd>[</kbd> <kbd>]</kbd> — სექცია · <kbd>S</kbd> — სექციების სია</p>
 </div>
 <aside id="monitor"><div class="mon-head"><span>Live monitor</span><span class="mon-meta" id="monMeta"></span><button id="monPlay" type="button" title="ანიმაციის ტესტი">▶ ტესტი</button></div>
 <div id="monWrap"><div id="monScreen"><div id="monInner"></div></div></div>
-<p class="mon-note">ზუსტი გადახედვა 1280×720 ეკრანზე. ცვლილებები მყისიერად ჩანს; [ ] ნიშნები აქ არ გამოჩნდება.</p><button id="startBtn" class="primary">▶ დაწყება</button></aside></div>
+<p class="mon-note" id="stats" style="margin:0 0 6px;color:var(--txt)"></p><p class="mon-note">ზუსტი გადახედვა 1280×720 ეკრანზე. ცვლილებები მყისიერად ჩანს; [ ] ნიშნები აქ არ გამოჩნდება.</p><button id="startBtn" class="primary">▶ დაწყება</button></aside></div>
 <div id="stage"><div id="credits"><div id="inner"></div></div><div id="fadeTop" class="fade"></div><div id="fadeBottom" class="fade"></div><div id="guide"></div></div>
-<div id="cd"></div><div id="hud"><span id="eta">0:00</span><button id="playPause" title="Space">⏸</button><button id="prevBtn" title="←" style="display:none">◀</button><button id="nextBtn" title="→" style="display:none">▶</button><button id="restartBtn" title="R">↺</button><button id="fsBtn" title="F">⤢</button><button id="exitBtn" title="Esc">✕</button></div>
+<div id="dlg" hidden><div class="box"><div id="dlgMsg"></div><input id="dlgIn" type="text"><div class="btns"><button type="button" id="dlgNo">გაუქმება</button><button type="button" id="dlgOk" class="primary">კარგი</button></div></div></div><div id="clock"></div><div id="blk"></div><div id="secPanel"></div><div id="dimT"></div><div id="dimB"></div><div id="sw"></div><div id="prog"><i id="progBar"></i></div><div id="toast"></div>
+<div id="cd"></div><div id="hud"><span id="eta">0:00</span><button id="playPause" title="Space">⏸</button><button id="prevBtn" title="←" style="display:none">◀</button><button id="nextBtn" title="→" style="display:none">▶</button><button id="secBtn" title="სექციები" style="display:none">☰</button><button id="swBtn" title="Tab" style="display:none">⇄</button><button id="restartBtn" title="R">↺</button><button id="fsBtn" title="F">⤢</button><button id="exitBtn" title="Esc">✕</button></div>
+<script id="langBuiltin">/* built-in en/es (files in lang/ override these) */
+(window.CUE_LANG=window.CUE_LANG||{}).en={name:"English",s:{
+"CueRoll · ტიტრები, ტელეპრომპტერი, სუბტიტრები": "CueRoll · Credits, teleprompter, subtitles",
+"🎬 ტიტრები · ტელეპრომპტერი · სუბტიტრები": "🎬 Credits · Teleprompter · Subtitles",
+"დაწერეთ ან ჩასვით ტექსტი, გამოიყენეთ ფორმატირება, აირჩიეთ რეჟიმი და პარამეტრები — შემდეგ დააჭირეთ „დაწყებას“.": "Write or paste your text, use formatting, pick a mode and settings, then press “Start”.",
+"⬇ დააინსტალირე აპლიკაციად": "⬇ Install as an app",
+"ტექსტი": "Text",
+"ჩააგდეთ ფაილები აქ": "Drop files here",
+"— Word (.docx), PowerPoint (.pptx), PDF ან .txt, რამდენიც გინდათ": "— Word (.docx), PowerPoint (.pptx), PDF or .txt, as many as you like",
+"ან აირჩიეთ ფაილები": "or choose files",
+"რეჟიმი": "Mode",
+"ტიტრები / ტელეპრომპტერი": "Credits / teleprompter",
+"ვერტიკალური სქროლი": "Vertical scroll",
+"სუბტიტრები": "Subtitles",
+"წინადადება-წინადადებით": "Sentence by sentence",
+"აბზაცები": "Paragraphs",
+"ცარიელი ხაზით გამოყოფილი": "Separated by blank lines",
+"სრული დოკუმენტი": "Full document",
+"ტიტრები": "Credits",
+"გარეგნობა": "Appearance",
+"თემა": "Theme",
+"🌑 მუქი": "🌑 Dark",
+"☀️ ღია (თეთრი ფონი)": "☀️ Light (white background)",
+"⚡ მაღალი კონტრასტი": "⚡ High contrast",
+"📜 სეპია": "📜 Sepia",
+"🌌 ღამის ლურჯი": "🌌 Night blue",
+"🎨 მორგებული": "🎨 Custom",
+"შრიფტი": "Font",
+"Sans — უბრალო": "Sans — plain",
+"Serif — კლასიკური": "Serif — classic",
+"შრიფტის ზომა:": "Font size:",
+"განლაგება": "Alignment",
+"შუაში": "Center",
+"მარცხნივ": "Left",
+"მარჯვნივ": "Right",
+"ტექსტის ფერი": "Text color",
+"ფონის ფერი": "Background color",
+"კიდეების გაბნევა": "Edge fade",
+"დაწყებისას სრულ ეკრანზე": "Full screen on start",
+"ეკრანი არ ჩაქრეს (Wake Lock)": "Keep screen awake (Wake Lock)",
+"უკუთვლა დაწყებამდე": "Countdown before start",
+"გამორთული": "Off",
+"3 წამი": "3 seconds",
+"5 წამი": "5 seconds",
+"10 წამი": "10 seconds",
+"მოძრაობა და ეფექტები": "Motion and effects",
+"სიჩქარე:": "Speed:",
+"px/წმ": "px/s",
+"სვეტები": "Columns",
+"1 სვეტი": "1 column",
+"2 სვეტი": "2 columns",
+"3 სვეტი": "3 columns",
+"სახელმძღვანელო ხაზი (ტელეპრომპტერი)": "Guide line (teleprompter)",
+"კითხვის ზოლი": "Reading bar",
+"1 ხაზი": "1 line",
+"2 ხაზი": "2 lines",
+"3 ხაზი": "3 lines",
+"სექციების სათაურები (# სათაური)": "Section titles (# Title)",
+"ჩანს": "Visible",
+"დაფარულია": "Hidden",
+"გვერდის სიგანე:": "Page width:",
+"საწყისი გვერდი": "First page",
+"ბოლო გვერდი": "Last page",
+"ფერთა ინვერსია (მუქი ფონი)": "Invert colors (dark background)",
+"გვერდ-გვერდ (სლაიდების რეჟიმი)": "Page by page (slide mode)",
+"ავტომატური გადასვლა": "Auto-advance",
+"ხელით": "Manual",
+"3 წამში": "after 3 s",
+"5 წამში": "after 5 s",
+"8 წამში": "after 8 s",
+"12 წამში": "after 12 s",
+"20 წამში": "after 20 s",
+"30 წამში": "after 30 s",
+"წინადადებების გამოყოფა": "Sentence splitting",
+"ავტომატური + [ ] ნიშნები": "Automatic + [ ] marks",
+"მხოლოდ [ ] ნიშნებით (დანარჩენი დაიმალება)": "Only [ ] marks (the rest is hidden)",
+"შემოსვლის ეფექტი": "Entry effect",
+"არცერთი": "None",
+"გვერდიდან": "From the side",
+"გადიდება": "Zoom in",
+"ბეჭდვა": "Typewriter",
+"სიტყვა-სიტყვით": "Word by word",
+"გამოკვეთა (blur)": "Focus (blur)",
+"ქვემოდან ამოსვლა": "Rise from below",
+"ზემოდან ჩამოსვლა": "Drop from above",
+"გადატრიალება": "Flip",
+"ხტუნვა (bounce)": "Bounce",
+"ასო-ასო ტალღა": "Letter wave",
+"კარაოკე (ფერის შევსება)": "Karaoke (color fill)",
+"ეფექტის სიჩქარე": "Effect speed",
+"სწრაფი": "Fast",
+"ჩვეულებრივი": "Normal",
+"ნელი": "Slow",
+"მონიშვნის ფერი": "Highlight color",
+"ავტომატური ცენტრირება": "Auto-centering",
+"წინა წინადადების გასვლა": "Exit of previous sentence",
+"მყისიერად": "Instantly",
+"სწრაფი გაქრობა": "Quick fade",
+"ნელი გაქრობა": "Slow fade",
+"ნელა ზემოთ გაქრობა": "Slow fade upward",
+"რბილი ანათება (glow)": "Soft glow",
+"ხაზგასმის „გაწერვა“": "Animated underline",
+"სუბტიტრების ექსპორტი": "Export subtitles",
+"დრო: გამოსვლის ხანგრძლივობიდან, ავტომატური გადასვლიდან ან კითხვის სიჩქარიდან (15 სიმბოლო/წმ).": "Timing: from the talk length, the auto-advance interval, or reading speed (15 characters/s).",
+"დრო": "Time",
+"გამოსვლის ხანგრძლივობა (წუთი)": "Talk length (minutes)",
+"0 — გამორთულია. სხვა შემთხვევაში სიჩქარე ან გადასვლის დრო ავტომატურად დაითვლება და ეკრანის კუთხეში გამოჩნდება საათი: „წინ ხარ“ ან „ჩამორჩები“.": "0 = off. Otherwise the scroll speed or advance timing is calculated automatically and a clock appears in the corner: “ahead” or “behind”.",
+"▶ ტესტი": "▶ Test",
+"ზუსტი გადახედვა 1280×720 ეკრანზე. ცვლილებები მყისიერად ჩანს; [ ] ნიშნები აქ არ გამოჩნდება.": "Exact preview at 1280×720. Changes appear instantly; [ ] marks are not shown here.",
+"▶ დაწყება": "▶ Start",
+"ახალი პროექტი": "New project",
+"დუბლირება": "Duplicate",
+"გადარქმევა": "Rename",
+"წაშლა": "Delete",
+"ყველა პროექტის შენახვა ფაილად (JSON)": "Save all projects to a file (JSON)",
+"პროექტების ჩატვირთვა ფაილიდან (JSON)": "Load projects from a file (JSON)",
+"პროექტის მენიუ": "Project menu",
+"უკან": "Undo",
+"წინ": "Redo",
+"მუქი": "Bold",
+"იტალიკი": "Italic",
+"ხაზგასმული": "Underline",
+"გადახაზული": "Strikethrough",
+"ზედა ინდექსი": "Superscript",
+"ქვედა ინდექსი": "Subscript",
+"ორივე მხრიდან": "Justify",
+"დიდი": "Larger",
+"პატარა": "Smaller",
+"ფორმატის გასუფთავება": "Clear formatting",
+"ანიმაციის ტესტი": "Animation test",
+"ენა": "Language",
+"პროექტი": "Project",
+"სექციები": "Sections",
+"კარგი": "OK",
+"გაუქმება": "Cancel",
+"Live monitor": "Live monitor",
+"ტექსტი ვერ მოიძებნა": "No text found",
+"სიჩქარე: {0} px/წმ": "Speed: {0} px/s",
+"◀ {0} წმ": "◀ {0} s",
+"PDF · {0} გვერდი": "PDF · {0} pages",
+"{0} სიტყვა · დაახლოებით {1} წთ (130 სიტყვა/წთ)": "{0} words · about {1} min (130 words/min)",
+"PDF დოკუმენტი": "PDF document",
+"ტიტრები · 16:9": "Credits · 16:9",
+"აბზაცები · {0} აბზაცი": "Paragraphs · {0}",
+"სუბტიტრები · {0} წინადადება": "Subtitles · {0} sentences",
+"■ გაჩერება": "■ Stop",
+"ბიბლიოთეკა ვერ ჩაიტვირთა": "Library failed to load",
+"ტექსტი (რედაქტორი)": "Text (editor)",
+"რედაქტორში გადატანა": "Move to editor",
+"სლაიდი {0}": "Slide {0}",
+"{0} გვერდი": "{0} pages",
+"{0} სლაიდი": "{0} slides",
+"{0} სიტყვა": "{0} words",
+"მხარდაჭერილია: .docx, .pptx, .pdf, .txt. ძველი .doc/.ppt ფაილი შეინახეთ ახალ ფორმატში (.docx/.pptx).": "Supported: .docx, .pptx, .pdf, .txt. Save old .doc/.ppt files in the new format (.docx/.pptx).",
+"ფაილი ცარიელია: {0}": "File is empty: {0}",
+"{0} იტვირთება…": "Loading {0}…",
+"ფაილის წაკითხვა ვერ მოხერხდა: {0}": "Could not read file: {0}",
+"Word/PowerPoint/PDF-ის წასაკითხად საჭიროა ინტერნეტი (ბიბლიოთეკა ერთხელ იტვირთება).": "Reading Word/PowerPoint/PDF needs internet (the library loads once).",
+"PowerPoint-იდან ტექსტი და შენიშვნები ჩაიტვირთა. სლაიდების სურათებისთვის გამოიყენეთ PDF ექსპორტი": "Text and speaker notes were imported from PowerPoint. For slide images, export the deck to PDF.",
+"{0} ფაილი დაემატა": "{0} file(s) added",
+"სიჩქარე ავტომატურად: {0} px/წმ ({1} წთ)": "Auto speed: {0} px/s ({1} min)",
+"დროშია": "On time",
+"წინ ხარ +{0} წმ": "Ahead +{0} s",
+"ჩამორჩები −{0} წმ": "Behind −{0} s",
+"დაინსტალირებული აპი": "Installed app",
+"ოფლაინ რეჟიმი": "Offline mode",
+"ოფლაინ მუშაობისთვის მზადაა": "Ready to work offline",
+"iPhone/iPad: გაზიარება → „საწყის ეკრანზე დამატება“": "iPhone/iPad: Share → “Add to Home Screen”",
+"აპი დაინსტალირდა": "App installed",
+"პროექტის სახელი": "Project name",
+"{0} (ასლი)": "{0} (copy)",
+"ძირითადი": "Main",
+"ბოლო პროექტს ვერ წაშლით": "You cannot delete the last project",
+"წაშლა: „{0}“?": "Delete “{0}”?",
+"იმპორტირებულია: {0}": "Imported: {0}",
+"JSON ფაილი ვერ წაიკითხა": "Could not read the JSON file",
+"სექციები არ არის: დაწერეთ „# სათაური“": "No sections: write “# Title”",
+"დიდი მადლობა ყველას, ვინც ამ პროექტში მიიღო მონაწილეობა.\n\nრეჟისორი — სახელი გვარი. ოპერატორი — სახელი გვარი. მონტაჟი — სახელი გვარი. მუსიკა — სახელი გვარი.\n\nმადლობა მხარდაჭერისთვის. განსაკუთრებული მადლობა ყველა მოხალისეს.\n\n© 2026": "Thank you all for taking part in this project.\n\nDirector — Name Surname. Camera — Name Surname. Editing — Name Surname. Music — Name Surname.\n\nThank you for your support. Special thanks to all the volunteers.\n\n© 2026",
+"ih:hint": "<kbd>Space</kbd> — pause / next · <kbd>←</kbd> <kbd>→</kbd> — speed (credits) or previous/next (subtitles) · <kbd>R</kbd> — restart · <kbd>F</kbd> — full screen · <kbd>Esc</kbd> — exit · click on screen — pause/next · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> — start / <kbd>Enter</kbd> — pause · <kbd>PgDn</kbd>/<kbd>PgUp</kbd> — clicker · <kbd>B</kbd> or <kbd>.</kbd> — black screen · <kbd>Tab</kbd> — next file · <kbd>1</kbd>–<kbd>9</kbd> — jump to file · <kbd>[</kbd> <kbd>]</kbd> — section · <kbd>S</kbd> — section list",
+"ih:edtip": "<b>[inside these marks]</b> — separate sentence · <b>{comment}</b> — hidden note · <b># Title</b> — section · <b>[[pause 3]]</b> — 3-second pause"
+}};
+(window.CUE_LANG=window.CUE_LANG||{}).es={name:"Español",s:{
+"CueRoll · ტიტრები, ტელეპრომპტერი, სუბტიტრები": "CueRoll · Créditos, teleprompter, subtítulos",
+"🎬 ტიტრები · ტელეპრომპტერი · სუბტიტრები": "🎬 Créditos · Teleprompter · Subtítulos",
+"დაწერეთ ან ჩასვით ტექსტი, გამოიყენეთ ფორმატირება, აირჩიეთ რეჟიმი და პარამეტრები — შემდეგ დააჭირეთ „დაწყებას“.": "Escribe o pega tu texto, usa el formato, elige un modo y los ajustes, y pulsa «Iniciar».",
+"⬇ დააინსტალირე აპლიკაციად": "⬇ Instalar como aplicación",
+"ტექსტი": "Texto",
+"ჩააგდეთ ფაილები აქ": "Suelta los archivos aquí",
+"— Word (.docx), PowerPoint (.pptx), PDF ან .txt, რამდენიც გინდათ": "— Word (.docx), PowerPoint (.pptx), PDF o .txt, los que quieras",
+"ან აირჩიეთ ფაილები": "o elige archivos",
+"რეჟიმი": "Modo",
+"ტიტრები / ტელეპრომპტერი": "Créditos / teleprompter",
+"ვერტიკალური სქროლი": "Desplazamiento vertical",
+"სუბტიტრები": "Subtítulos",
+"წინადადება-წინადადებით": "Frase por frase",
+"აბზაცები": "Párrafos",
+"ცარიელი ხაზით გამოყოფილი": "Separados por líneas en blanco",
+"სრული დოკუმენტი": "Documento completo",
+"ტიტრები": "Créditos",
+"გარეგნობა": "Apariencia",
+"თემა": "Tema",
+"🌑 მუქი": "🌑 Oscuro",
+"☀️ ღია (თეთრი ფონი)": "☀️ Claro (fondo blanco)",
+"⚡ მაღალი კონტრასტი": "⚡ Alto contraste",
+"📜 სეპია": "📜 Sepia",
+"🌌 ღამის ლურჯი": "🌌 Azul noche",
+"🎨 მორგებული": "🎨 Personalizado",
+"შრიფტი": "Fuente",
+"Sans — უბრალო": "Sans — sencilla",
+"Serif — კლასიკური": "Serif — clásica",
+"შრიფტის ზომა:": "Tamaño de fuente:",
+"განლაგება": "Alineación",
+"შუაში": "Centro",
+"მარცხნივ": "Izquierda",
+"მარჯვნივ": "Derecha",
+"ტექსტის ფერი": "Color del texto",
+"ფონის ფერი": "Color de fondo",
+"კიდეების გაბნევა": "Desvanecer bordes",
+"დაწყებისას სრულ ეკრანზე": "Pantalla completa al iniciar",
+"ეკრანი არ ჩაქრეს (Wake Lock)": "Mantener la pantalla encendida (Wake Lock)",
+"უკუთვლა დაწყებამდე": "Cuenta atrás antes de empezar",
+"გამორთული": "Desactivado",
+"3 წამი": "3 segundos",
+"5 წამი": "5 segundos",
+"10 წამი": "10 segundos",
+"მოძრაობა და ეფექტები": "Movimiento y efectos",
+"სიჩქარე:": "Velocidad:",
+"px/წმ": "px/s",
+"სვეტები": "Columnas",
+"1 სვეტი": "1 columna",
+"2 სვეტი": "2 columnas",
+"3 სვეტი": "3 columnas",
+"სახელმძღვანელო ხაზი (ტელეპრომპტერი)": "Línea guía (teleprompter)",
+"კითხვის ზოლი": "Barra de lectura",
+"1 ხაზი": "1 línea",
+"2 ხაზი": "2 líneas",
+"3 ხაზი": "3 líneas",
+"სექციების სათაურები (# სათაური)": "Títulos de sección (# Título)",
+"ჩანს": "Visibles",
+"დაფარულია": "Ocultos",
+"გვერდის სიგანე:": "Ancho de página:",
+"საწყისი გვერდი": "Primera página",
+"ბოლო გვერდი": "Última página",
+"ფერთა ინვერსია (მუქი ფონი)": "Invertir colores (fondo oscuro)",
+"გვერდ-გვერდ (სლაიდების რეჟიმი)": "Página a página (modo diapositivas)",
+"ავტომატური გადასვლა": "Avance automático",
+"ხელით": "Manual",
+"3 წამში": "tras 3 s",
+"5 წამში": "tras 5 s",
+"8 წამში": "tras 8 s",
+"12 წამში": "tras 12 s",
+"20 წამში": "tras 20 s",
+"30 წამში": "tras 30 s",
+"წინადადებების გამოყოფა": "División de frases",
+"ავტომატური + [ ] ნიშნები": "Automática + marcas [ ]",
+"მხოლოდ [ ] ნიშნებით (დანარჩენი დაიმალება)": "Solo marcas [ ] (el resto se oculta)",
+"შემოსვლის ეფექტი": "Efecto de entrada",
+"არცერთი": "Ninguno",
+"გვერდიდან": "Desde el lado",
+"გადიდება": "Ampliar",
+"ბეჭდვა": "Máquina de escribir",
+"სიტყვა-სიტყვით": "Palabra por palabra",
+"გამოკვეთა (blur)": "Enfoque (blur)",
+"ქვემოდან ამოსვლა": "Subir desde abajo",
+"ზემოდან ჩამოსვლა": "Bajar desde arriba",
+"გადატრიალება": "Girar",
+"ხტუნვა (bounce)": "Rebote (bounce)",
+"ასო-ასო ტალღა": "Ola de letras",
+"კარაოკე (ფერის შევსება)": "Karaoke (relleno de color)",
+"ეფექტის სიჩქარე": "Velocidad del efecto",
+"სწრაფი": "Rápida",
+"ჩვეულებრივი": "Normal",
+"ნელი": "Lenta",
+"მონიშვნის ფერი": "Color de resaltado",
+"ავტომატური ცენტრირება": "Centrado automático",
+"წინა წინადადების გასვლა": "Salida de la frase anterior",
+"მყისიერად": "Al instante",
+"სწრაფი გაქრობა": "Desvanecer rápido",
+"ნელი გაქრობა": "Desvanecer lento",
+"ნელა ზემოთ გაქრობა": "Desvanecer lento hacia arriba",
+"რბილი ანათება (glow)": "Brillo suave (glow)",
+"ხაზგასმის „გაწერვა“": "Subrayado animado",
+"სუბტიტრების ექსპორტი": "Exportar subtítulos",
+"დრო: გამოსვლის ხანგრძლივობიდან, ავტომატური გადასვლიდან ან კითხვის სიჩქარიდან (15 სიმბოლო/წმ).": "Tiempo: según la duración de la charla, el avance automático o la velocidad de lectura (15 caracteres/s).",
+"დრო": "Tiempo",
+"გამოსვლის ხანგრძლივობა (წუთი)": "Duración de la charla (minutos)",
+"0 — გამორთულია. სხვა შემთხვევაში სიჩქარე ან გადასვლის დრო ავტომატურად დაითვლება და ეკრანის კუთხეში გამოჩნდება საათი: „წინ ხარ“ ან „ჩამორჩები“.": "0 = desactivado. Si no, la velocidad o el tiempo de avance se calcula solo y aparece un reloj en la esquina: «adelantado» o «atrasado».",
+"▶ ტესტი": "▶ Prueba",
+"ზუსტი გადახედვა 1280×720 ეკრანზე. ცვლილებები მყისიერად ჩანს; [ ] ნიშნები აქ არ გამოჩნდება.": "Vista previa exacta a 1280×720. Los cambios se ven al instante; las marcas [ ] no se muestran aquí.",
+"▶ დაწყება": "▶ Iniciar",
+"ახალი პროექტი": "Nuevo proyecto",
+"დუბლირება": "Duplicar",
+"გადარქმევა": "Renombrar",
+"წაშლა": "Eliminar",
+"ყველა პროექტის შენახვა ფაილად (JSON)": "Guardar todos los proyectos en un archivo (JSON)",
+"პროექტების ჩატვირთვა ფაილიდან (JSON)": "Cargar proyectos desde un archivo (JSON)",
+"პროექტის მენიუ": "Menú del proyecto",
+"უკან": "Deshacer",
+"წინ": "Rehacer",
+"მუქი": "Negrita",
+"იტალიკი": "Cursiva",
+"ხაზგასმული": "Subrayado",
+"გადახაზული": "Tachado",
+"ზედა ინდექსი": "Superíndice",
+"ქვედა ინდექსი": "Subíndice",
+"ორივე მხრიდან": "Justificar",
+"დიდი": "Más grande",
+"პატარა": "Más pequeño",
+"ფორმატის გასუფთავება": "Borrar formato",
+"ანიმაციის ტესტი": "Prueba de animación",
+"ენა": "Idioma",
+"პროექტი": "Proyecto",
+"სექციები": "Secciones",
+"კარგი": "Aceptar",
+"გაუქმება": "Cancelar",
+"Live monitor": "Monitor en vivo",
+"ტექსტი ვერ მოიძებნა": "No se encontró texto",
+"სიჩქარე: {0} px/წმ": "Velocidad: {0} px/s",
+"◀ {0} წმ": "◀ {0} s",
+"PDF · {0} გვერდი": "PDF · {0} páginas",
+"{0} სიტყვა · დაახლოებით {1} წთ (130 სიტყვა/წთ)": "{0} palabras · unos {1} min (130 palabras/min)",
+"PDF დოკუმენტი": "Documento PDF",
+"ტიტრები · 16:9": "Créditos · 16:9",
+"აბზაცები · {0} აბზაცი": "Párrafos · {0}",
+"სუბტიტრები · {0} წინადადება": "Subtítulos · {0} frases",
+"■ გაჩერება": "■ Detener",
+"ბიბლიოთეკა ვერ ჩაიტვირთა": "No se pudo cargar la biblioteca",
+"ტექსტი (რედაქტორი)": "Texto (editor)",
+"რედაქტორში გადატანა": "Pasar al editor",
+"სლაიდი {0}": "Diapositiva {0}",
+"{0} გვერდი": "{0} páginas",
+"{0} სლაიდი": "{0} diapositivas",
+"{0} სიტყვა": "{0} palabras",
+"მხარდაჭერილია: .docx, .pptx, .pdf, .txt. ძველი .doc/.ppt ფაილი შეინახეთ ახალ ფორმატში (.docx/.pptx).": "Compatibles: .docx, .pptx, .pdf, .txt. Guarda los archivos antiguos .doc/.ppt en el formato nuevo (.docx/.pptx).",
+"ფაილი ცარიელია: {0}": "El archivo está vacío: {0}",
+"{0} იტვირთება…": "Cargando {0}…",
+"ფაილის წაკითხვა ვერ მოხერხდა: {0}": "No se pudo leer el archivo: {0}",
+"Word/PowerPoint/PDF-ის წასაკითხად საჭიროა ინტერნეტი (ბიბლიოთეკა ერთხელ იტვირთება).": "Para leer Word/PowerPoint/PDF hace falta internet (la biblioteca se carga una vez).",
+"PowerPoint-იდან ტექსტი და შენიშვნები ჩაიტვირთა. სლაიდების სურათებისთვის გამოიყენეთ PDF ექსპორტი": "Se importaron el texto y las notas de PowerPoint. Para ver las imágenes de las diapositivas, exporta a PDF.",
+"{0} ფაილი დაემატა": "{0} archivo(s) añadido(s)",
+"სიჩქარე ავტომატურად: {0} px/წმ ({1} წთ)": "Velocidad automática: {0} px/s ({1} min)",
+"დროშია": "A tiempo",
+"წინ ხარ +{0} წმ": "Adelantado +{0} s",
+"ჩამორჩები −{0} წმ": "Atrasado −{0} s",
+"დაინსტალირებული აპი": "Aplicación instalada",
+"ოფლაინ რეჟიმი": "Modo sin conexión",
+"ოფლაინ მუშაობისთვის მზადაა": "Listo para funcionar sin conexión",
+"iPhone/iPad: გაზიარება → „საწყის ეკრანზე დამატება“": "iPhone/iPad: Compartir → «Añadir a pantalla de inicio»",
+"აპი დაინსტალირდა": "Aplicación instalada",
+"პროექტის სახელი": "Nombre del proyecto",
+"{0} (ასლი)": "{0} (copia)",
+"ძირითადი": "Principal",
+"ბოლო პროექტს ვერ წაშლით": "No puedes eliminar el último proyecto",
+"წაშლა: „{0}“?": "¿Eliminar «{0}»?",
+"იმპორტირებულია: {0}": "Importado: {0}",
+"JSON ფაილი ვერ წაიკითხა": "No se pudo leer el archivo JSON",
+"სექციები არ არის: დაწერეთ „# სათაური“": "No hay secciones: escribe «# Título»",
+"დიდი მადლობა ყველას, ვინც ამ პროექტში მიიღო მონაწილეობა.\n\nრეჟისორი — სახელი გვარი. ოპერატორი — სახელი გვარი. მონტაჟი — სახელი გვარი. მუსიკა — სახელი გვარი.\n\nმადლობა მხარდაჭერისთვის. განსაკუთრებული მადლობა ყველა მოხალისეს.\n\n© 2026": "Gracias a todos por participar en este proyecto.\n\nDirección — Nombre Apellido. Cámara — Nombre Apellido. Montaje — Nombre Apellido. Música — Nombre Apellido.\n\nGracias por vuestro apoyo. Un agradecimiento especial a todos los voluntarios.\n\n© 2026",
+"ih:hint": "<kbd>Space</kbd> — pausa / siguiente · <kbd>←</kbd> <kbd>→</kbd> — velocidad (créditos) o anterior/siguiente (subtítulos) · <kbd>R</kbd> — reiniciar · <kbd>F</kbd> — pantalla completa · <kbd>Esc</kbd> — salir · clic en la pantalla — pausa/siguiente · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> — iniciar / <kbd>Enter</kbd> — pausa · <kbd>PgDn</kbd>/<kbd>PgUp</kbd> — mando a distancia · <kbd>B</kbd> o <kbd>.</kbd> — pantalla negra · <kbd>Tab</kbd> — siguiente archivo · <kbd>1</kbd>–<kbd>9</kbd> — ir al archivo · <kbd>[</kbd> <kbd>]</kbd> — sección · <kbd>S</kbd> — lista de secciones",
+"ih:edtip": "<b>[entre estas marcas]</b> — frase aparte · <b>{comentario}</b> — nota oculta · <b># Título</b> — sección · <b>[[pausa 3]]</b> — pausa de 3 s"
+}};
+</script>
+<script src="lang/en.js"></script><script src="lang/es.js"></script>
 <script>
 (()=>{'use strict';
-const E={};'setup stage credits inner hud eta editor toolbar selColor selBg btnAplus btnAminus tbFontFamily mode align fontSize fontSizeVal fontFamily bg fg autoFs fadeEdges speed speedVal columns guideLine autoAdvance entryEffect highlightColor autoCenter startBtn playPause prevBtn nextBtn restartBtn fsBtn exitBtn fadeTop fadeBottom guide theme wakeLock countdown effectDur cd splitMode monitor monWrap monScreen monInner monPlay monMeta exitFx glow draw'.split(' ').forEach(i=>E[i]=document.getElementById(i));
+const E={};'setup stage credits inner hud eta editor toolbar selColor selBg btnAplus btnAminus tbFontFamily mode align fontSize fontSizeVal fontFamily bg fg autoFs fadeEdges speed speedVal columns guideLine autoAdvance entryEffect highlightColor autoCenter startBtn playPause prevBtn nextBtn restartBtn fsBtn exitBtn fadeTop fadeBottom guide theme wakeLock countdown effectDur cd splitMode monitor monWrap monScreen monInner monPlay monMeta exitFx glow draw prog progBar toast drop pickBtn fileIn pdfCard pdfName pdfInfo pdfClear pdfWidth pdfWidthVal pdfFrom pdfTo pdfInvert stats srcList sw swBtn pdfSlides installBtn netState talkMin clock blk projSel projNew projRename projDel projExp projImp projFile langSel secShow readBar expSrt expVtt dimT dimB secBtn secPanel projMenuBtn projMenu projDup dlg dlgMsg dlgIn dlgNo dlgOk'.split(' ').forEach(i=>E[i]=document.getElementById(i));
 const FONTS={sans:'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Georgian",Arial,sans-serif',serif:'Georgia,"Times New Roman","Noto Serif Georgian",serif',mono:'ui-monospace,"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace'};
 const DEFAULT_TEXT=`დიდი მადლობა ყველას, ვინც ამ პროექტში მიიღო მონაწილეობა.\n\nრეჟისორი — სახელი გვარი. ოპერატორი — სახელი გვარი. მონტაჟი — სახელი გვარი. მუსიკა — სახელი გვარი.\n\nმადლობა მხარდაჭერისთვის. განსაკუთრებული მადლობა ყველა მოხალისეს.\n\n© 2026`;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const LG=window.CUE_LANG=window.CUE_LANG||{};LG.ka={name:'ქართული',s:{}};
+let LANG='ka';
+const tr=(k,...a)=>{let v=(LG[LANG]&&LG[LANG].s[k])||k;a.forEach((x,i)=>{v=v.split('{'+i+'}').join(x)});return v};
+const RL=.36;
 
 /* ===== Editor ===== */
 let saved=null;
@@ -171,7 +617,7 @@ E.tbFontFamily.onchange=()=>{if(E.tbFontFamily.value)exec('fontName',E.tbFontFam
 E.editor.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='\\'){e.preventDefault();exec('removeFormat')}});
 E.editor.addEventListener('keyup',toolbarState);
 E.editor.addEventListener('mouseup',()=>{toolbarState();saveSel()});
-E.editor.addEventListener('input',()=>store('credits_editor_html',E.editor.innerHTML));
+E.editor.addEventListener('input',()=>pjSoon());
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.anchorNode&&E.editor.contains(s.anchorNode)){toolbarState();saveSel()}});
 function sanitize(html){
  const d=document.createElement('div');d.innerHTML=html;
@@ -191,7 +637,7 @@ E.editor.addEventListener('paste',e=>{
 });
 
 /* ===== Settings UI ===== */
-const modeUI=()=>document.querySelectorAll('.mode-section').forEach(el=>el.style.display=el.dataset.mode===E.mode.value?'':'none');
+const modeUI=()=>document.querySelectorAll('.mode-section').forEach(el=>el.style.display=(el.dataset.mode===(E.mode.value==='paragraph'?'sentence':E.mode.value)||(E.mode.value==='pdf'&&el.dataset.mode==='credits'))?'':'none');
 function previewStyle(){
  const ed=E.editor;ed.style.color=E.fg.value;ed.style.fontSize=E.fontSize.value+'px';ed.style.fontFamily=FONTS[E.fontFamily.value];
  ed.style.textAlign=E.align.value;ed.style.background=E.bg.value;ed.parentElement.style.background=E.bg.value;
@@ -213,6 +659,8 @@ function cLoop(t){
  if(!C.last)C.last=t;
  const dt=Math.min(.25,(t-C.last)/1000);C.last=t;
  if(Math.abs(E.credits.scrollTop-C.set)>3)C.pos=E.credits.scrollTop; // მომხმარებელმა ხელით გადაახვია
+ if(C.hold>0){C.hold-=dt;C.set=E.credits.scrollTop;C.raf=requestAnimationFrame(cLoop);return}
+ {const ln=C.pos+E.credits.clientHeight*RL;if(C.pz)for(const q of C.pz){if(q.y>ln+40)q.d=false;else if(!q.d&&q.y<=ln){q.d=true;C.hold=q.s;break}}}
  const max=maxScroll();C.pos=Math.min(max,C.pos+C.speed*dt);
  E.credits.scrollTop=C.pos;C.set=E.credits.scrollTop; // წილადი პიქსელების დაგროვება — ნელი სიჩქარეც მუშაობს
  E.eta.textContent=fmt((max-C.pos)/C.speed);
@@ -220,13 +668,67 @@ function cLoop(t){
  C.raf=requestAnimationFrame(cLoop);
 }
 function cRun(){cancelAnimationFrame(C.raf);C.last=0;C.playing=true;playBtn();C.raf=requestAnimationFrame(cLoop)}
-function cRestart(){E.credits.scrollTop=0;C.pos=0;C.set=0;C.done=false;cRun()}
+function cRestart(){E.credits.scrollTop=0;C.pos=0;C.set=0;C.done=false;autoSpeed();cPauseInit();cRun()}
 function cToggle(){if(C.done)return cRestart();C.playing=!C.playing;if(C.playing){C.pos=E.credits.scrollTop;cRun()}else playBtn()}
 
 /* ===== Sentence mode ===== */
 const S={els:[],i:-1,timer:0,iv:[],auto:0,paused:false,on:false,run:0};
 function stripBrackets(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/[\[\]{}]/.test(n.textContent))n.textContent=n.textContent.replace(/\{[^{}]*\}/g,'').replace(/[\[\]]/g,'')}
+const HRE=/^\s*#{1,3}\s+(.+?)\s*$/,PRE=/\[\[\s*(?:pause|პაუზა|pausa)\s+(\d+(?:[.,]\d+)?)\s*(?:s|წმ)?\s*\]\]/gi;
+function prepSections(root,show){ // # სათაური -> სექცია, [[პაუზა N]] -> პაუზის მარკერი
+ const mkS=t=>{const e=document.createElement('span');e.className=show?'sec':'sm';e.dataset.sec=t;if(show)e.textContent=t;return e};
+ root.querySelectorAll('h1,h2,h3').forEach(h=>{const t=h.textContent.trim();if(!t)return;if(show){h.classList.add('sec');h.dataset.sec=t}else h.replaceWith(mkS(t))});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);
+ ns.forEach(node=>{
+  if(node.parentElement.closest('.sec,.sm'))return;
+  const txt=node.textContent;if(!/#|\[\[/.test(txt))return;
+  const frag=document.createDocumentFragment();let drop=false;
+  txt.split(/(\n)/).forEach(part=>{
+   if(part==='\n'){if(drop){drop=false;return}frag.append(part);return}
+   drop=false;const m=HRE.exec(part);
+   if(m){frag.append(mkS(m[1]));drop=!show;return}
+   let last=0,mm;PRE.lastIndex=0;
+   while((mm=PRE.exec(part))){frag.append(part.slice(last,mm.index));const q=document.createElement('span');q.className='pm';q.dataset.s=mm[1].replace(',','.');frag.append(q);last=mm.index+mm[0].length}
+   frag.append(part.slice(last));
+  });
+  node.replaceWith(frag);
+ });
+}
+function tagGroups(root,groups){
+ root.querySelectorAll('.sm').forEach(m=>{const g=groups.find(g=>m.compareDocumentPosition(g[0])&4);if(g&&!g.sec)g.sec=m.dataset.sec});
+ root.querySelectorAll('.pm').forEach(m=>{let g=null;groups.forEach(x=>{if(m.compareDocumentPosition(x[x.length-1])&2)g=x});if(g)g.pause=(g.pause||0)+(+m.dataset.s)});
+ return groups;
+}
+function wrapParas(root){ // აბზაცი = ერთი ან მეტი ცარიელი ხაზით გამოყოფილი ბლოკი
+ const BLK=/^(DIV|P|H[1-6]|LI|UL|OL|BLOCKQUOTE)$/,lines=[];let line=[];
+ const end=()=>{lines.push(line);line=[]};
+ const walk=nodes=>nodes.forEach(n=>{
+  if(n.nodeType===3)n.textContent.split(/\r?\n/).forEach((t,i)=>{if(i)end();if(t.trim()||(t&&line.length))line.push(document.createTextNode(t))});
+  else if(n.classList&&(n.classList.contains('sm')||n.classList.contains('pm'))){if(line.length)end();lines.push({mk:n})}
+  else if(n.nodeName==='BR')end();
+  else if(BLK.test(n.nodeName)){if(line.length)end();const c=lines.length;walk([...n.childNodes]);if(line.length)end();if(lines.length===c&&n.childNodes.length)lines.push([]);if(/^(P|H[1-6]|BLOCKQUOTE)$/.test(n.nodeName))lines.push([])}
+  else line.push(n);
+ });
+ walk([...root.childNodes]);if(line.length)end();
+ const blank=l=>!l.some(n=>n.textContent.trim()||(n.nodeType===1&&n.querySelector('img')));
+ root.textContent='';
+ const groups=[];let para=null,gap=0,pendSec=null;
+ lines.forEach(l=>{
+  if(l.mk){const k=l.mk;if(k.classList.contains('sm'))pendSec=k.dataset.sec;else{const g=groups[groups.length-1];if(g)g.pause=(g.pause||0)+(+k.dataset.s)}return}
+  if(blank(l)){gap++;para=null;return}
+  if(!para){
+   if(groups.length)for(let k=0;k<gap;k++){const sp=document.createElement('div');sp.innerHTML='<br>';root.appendChild(sp)}
+   gap=0;para=document.createElement('div');para.className='sentence';root.appendChild(para);groups.push([para]);if(pendSec){groups[groups.length-1].sec=pendSec;pendSec=null}
+  }else para.appendChild(document.createElement('br'));
+  l.forEach(n=>para.appendChild(n));
+ });
+ return groups.filter(([d])=>{
+  stripBrackets(d);d.dataset.full=d.textContent.trim();d.dataset.html=d.innerHTML;
+  if(!d.dataset.full){d.remove();return false}return true;
+ });
+}
 function wrapSentences(root){ // აბრუნებს ჯგუფების მასივს; [ ... ] = ერთი წინადადება
+ if(E.mode.value==='paragraph')return wrapParas(root);
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[],groups=[];let n,open=null;
  while(n=w.nextNode())nodes.push(n);
  const mk=t=>{const sp=document.createElement('span');sp.className='sentence';sp.textContent=t;sp.dataset.full=t;return sp};
@@ -248,7 +750,7 @@ function wrapSentences(root){ // აბრუნებს ჯგუფები�
   node.replaceWith(frag);
  });
  if(open&&open.length)groups.push(open);
- return groups;
+ return tagGroups(root,groups);
 }
 function clearT(){clearTimeout(S.timer);S.iv.forEach(clearInterval);S.iv=[]}
 function center(el,smooth){
@@ -259,7 +761,7 @@ function center(el,smooth){
 }
 function deact(i){
  const g=S.els[i];if(!g)return;
- g.forEach(el=>{el.getAnimations().filter(a=>!(a instanceof CSSTransition)).forEach(a=>a.cancel());el.textContent=el.dataset.full;el.classList.remove('active');el.style.cssText=''});
+ g.forEach(el=>{el.getAnimations().filter(a=>!(a instanceof CSSTransition)).forEach(a=>a.cancel());if(el.dataset.html!==undefined)el.innerHTML=el.dataset.html;else el.textContent=el.dataset.full;el.classList.remove('active');el.style.cssText=''});
 }
 function decorate(el,col){
  if(E.glow.checked)el.style.textShadow=`0 0 .5em ${col}aa,0 0 1.4em ${col}55`;
@@ -268,7 +770,7 @@ function decorate(el,col){
   el.animate([{backgroundSize:'0% .09em'},{backgroundSize:'100% .09em'}],{duration:900,easing:'ease-out',fill:'forwards'});
  }
 }
-function act(g){g.forEach(el=>{el.classList.add('active');el.style.opacity='1';el.style.color=E.highlightColor.value;el.style.fontWeight='700';decorate(el,E.highlightColor.value)})}
+function act(g){g.forEach(el=>{el.classList.add('active');el.style.opacity='1';el.style.color=E.highlightColor.value;el.style.fontWeight='700';decorate(el,E.highlightColor.value)});if(S.els.length)E.progBar.style.width=((S.i+1)/S.els.length*100)+'%'}
 const XF={ // transform-ეფექტები (მოითხოვს inline-block-ს)
  slide:[{transform:'translateX(-40px)',opacity:0},{transform:'none',opacity:1}],
  scale:[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],
@@ -280,7 +782,7 @@ const KF={fade:[{opacity:0},{opacity:1}],blur:[{filter:'blur(14px)',opacity:0},{
 function effect(el){
  const ef=E.entryEffect.value,dur=+E.effectDur.value,kf=XF[ef]||KF[ef];
  if(kf){
-  if(XF[ef])el.style.display='inline-block';
+  if(XF[ef]&&el.tagName==='SPAN')el.style.display='inline-block';
   const a=el.animate(kf,{duration:dur,easing:'ease-out'});a.onfinish=()=>{el.style.display=''};return;
  }
  if(ef==='typewriter'||ef==='word'){
@@ -312,32 +814,37 @@ function effect(el){
   });
  }
 }
-function sched(){if(S.auto&&!S.paused&&S.on&&S.i<S.els.length-1)S.timer=setTimeout(sNext,S.auto)}
+function sched(){if(S.auto&&!S.paused&&S.on&&S.i<S.els.length-1)S.timer=setTimeout(sNext,(S.dl?S.dl[S.i]:S.auto)+((S.els[S.i]&&S.els[S.i].pause)||0)*1000)}
 async function sNext(){
+ if(isSlides())return slGo(SL.i+1);
  if(!S.on)return;clearT();
  if(S.i>=S.els.length-1)return; // ბოლო წინადადება ჩანს
  deact(S.i);S.i++;
  const g=S.els[S.i],el=g[0],id=++S.run;act(g);center(el,true);
  const p=g.length>1?(g.forEach(x=>x.animate(KF.fade,{duration:+E.effectDur.value})),null):effect(el);if(p)await p;
- if(id===S.run)sched();
+ if(id===S.run){g.forEach(x=>{if(x.dataset.html!==undefined)x.innerHTML=x.dataset.html});sched()}
 }
 function sPrev(){
+ if(isSlides())return slGo(SL.i-1);
  clearT();S.run++;
  if(S.i>0){deact(S.i);S.i--;const g=S.els[S.i];act(g);center(g[0],true)}
  sched();
 }
-function sRestart(){clearT();S.run++;S.els.forEach((_,i)=>deact(i));S.i=-1;S.paused=false;S.on=true;E.credits.scrollTop=0;playBtn();sNext()}
+function sRestart(){if(isSlides())return slGo(0);clearT();S.run++;S.els.forEach((_,i)=>deact(i));S.i=-1;S.paused=false;S.on=true;E.credits.scrollTop=0;playBtn();sNext()}
 function sPause(){if(!S.auto)return sNext();S.paused=!S.paused;S.paused?(clearT(),S.run++):sched();playBtn()}
 function sStart(){
  S.els=wrapSentences(E.inner);
- if(!S.els.length){alert('ტექსტი ვერ მოიძებნა');return false}
- S.auto=(+E.autoAdvance.value)*1000;S.i=-1;S.paused=false;S.on=true;return true;
+ if(!S.els.length){alert(tr('ტექსტი ვერ მოიძებნა'));return false}
+ S.auto=(+E.autoAdvance.value)*1000;S.dl=null;S.i=-1;S.paused=false;S.on=true;
+ const T=+E.talkMin.value;
+ if(T){const len=g=>g.reduce((a,x)=>a+(x.dataset.full||x.textContent).length,0)+20,tot=S.els.reduce((a,g)=>a+len(g),0),rem=Math.max(20,T*60-CK.el-S.els.reduce((a,g)=>a+(g.pause||0),0));S.auto=1;S.dl=S.els.map(g=>Math.max(1200,rem*1000*len(g)/tot))}
+ return true;
 }
 
 /* ===== HUD / general ===== */
 const isCredits=()=>E.stage.dataset.mode==='credits';
 function playBtn(){E.playPause.textContent=isCredits()?(C.playing?'⏸':'▶'):(S.auto&&!S.paused?'⏸':'▶')}
-const toggleFs=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await E.stage.requestFullscreen()}catch(e){}};
+const toggleFs=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){}};
 let cdTok=0,wl=null;
 const EXIT={none:0,fade:500,slow:1400,rise:900};
 async function lock(){try{if(E.wakeLock.checked&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
@@ -353,16 +860,18 @@ async function countdown(){
  }
  E.cd.classList.remove('on');return true;
 }
-const mainAction=()=>{if(E.cd.classList.contains('on'))return;isCredits()?cToggle():sPause()};
+const mainAction=()=>{if(E.cd.classList.contains('on')||E.blk.classList.contains('on'))return;isCredits()?cToggle():sPause()};
 async function restart(){
  C.playing=false;cancelAnimationFrame(C.raf);clearT();S.run++;
  if(!await countdown())return;
- isCredits()?cRestart():sRestart();
+ CK.el=0;isCredits()?cRestart():sRestart();
 }
 
-async function start(){
+async function start(resume){
+ if(resume){C.playing=false;cancelAnimationFrame(C.raf);clearT();S.on=false;S.run++;cdTok++}
  if(M.play)E.monPlay.click();
- const m=E.mode.value;
+ let m0=E.mode.value;if(m0==='pdf'&&!PDFD){m0='credits';E.mode.value='credits'}
+ const sl=m0==='pdf'&&E.pdfSlides.checked,m=sl?'slides':m0==='pdf'?'credits':m0;
  E.credits.style.color=E.fg.value;E.credits.style.fontSize=E.fontSize.value+'px';
  E.credits.style.fontFamily=FONTS[E.fontFamily.value];E.credits.style.textAlign=E.align.value;E.credits.style.setProperty('--exit',EXIT[E.exitFx.value]/1000+'s');
  document.documentElement.style.setProperty('--stage-bg',E.bg.value);
@@ -375,36 +884,53 @@ async function start(){
  if(E.autoFs.checked&&!document.fullscreenElement)await toggleFs();
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  try{await document.fonts.ready}catch(e){}
- E.inner.innerHTML=E.editor.innerHTML||'<div><br></div>';
- if(m==='credits')stripBrackets(E.inner);
- const cols=m==='credits'?+E.columns.value:1;
+ if(sl)await slBuild();
+ else if(m0==='pdf')await pdfBuild();
+ else{E.inner.style.padding='';E.inner.innerHTML=srcHtml()||'<div><br></div>';prepSections(E.inner,m==='credits'&&E.secShow.value==='1');if(m==='credits')stripBrackets(E.inner)}
+ const cols=m0==='credits'?+E.columns.value:1;
  E.inner.style.columnCount=cols;
  E.inner.style.columnGap=cols===3?'4vw':cols===2?'5vw':'0';
  E.inner.style.columnRule=cols>1?`1px solid color-mix(in srgb,${E.fg.value} 20%,transparent)`:'none';
- E.credits.scrollTop=0;
+ const rp=resume&&CUR&&CUR.pm===m?CUR.pos:0;E.credits.scrollTop=m==='credits'?rp:0;
  E.guide.style.background=`color-mix(in srgb,${E.fg.value} 35%,transparent)`;
+ E.prog.style.display='block';E.prog.style.background=`color-mix(in srgb,${E.fg.value} 18%,transparent)`;
+ E.progBar.style.background=E.highlightColor.value;E.progBar.style.width='0';E.progBar.style.transition=m==='credits'?'none':'width .3s';saveSettings();
  lock();
- if(m==='credits'){C.speed=+E.speed.value;C.pos=C.set=0;C.done=false;C.playing=false;playBtn();if(await countdown())cRun()}
- else{if(!sStart()){exitShow();return}playBtn();if(await countdown())sNext()}
+ E.swBtn.style.display=playlist().length>1?'':'none';swShow();if(!resume)CK.el=0;ckStart();readBarUpd(m==='credits'&&m0!=='pdf'&&+E.readBar.value>0,+E.readBar.value);
+ if(m==='credits'){C.speed=+E.speed.value;C.pos=C.set=E.credits.scrollTop;autoSpeed();cPauseInit();secBtnUpd();C.done=false;C.playing=false;playBtn();if(resume||await countdown())cRun()}
+ else if(m==='slides'){S.auto=0;S.paused=false;S.on=false;E.secBtn.style.display='none';playBtn();if(resume||await countdown())slGo(rp)}
+ else{if(!sStart()){exitShow();return}secBtnUpd();if(rp>0)S.i=rp-1;playBtn();if(resume||await countdown())sNext()}
 }
 function exitShow(){
- C.playing=false;cancelAnimationFrame(C.raf);clearT();S.on=false;S.run++;cdTok++;E.cd.classList.remove('on');unlock();
+ C.playing=false;cancelAnimationFrame(C.raf);clearT();S.on=false;S.run++;cdTok++;E.cd.classList.remove('on');E.prog.style.display='none';E.sw.classList.remove('on');clearInterval(CK.iv);E.clock.style.display='none';E.blk.classList.remove('on');BLK={};E.dimT.style.display=E.dimB.style.display='none';E.secPanel.classList.remove('on');unlock();
  E.stage.className='';E.hud.classList.remove('on');
  [E.fadeTop,E.fadeBottom,E.guide].forEach(x=>x.classList.remove('on'));
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  E.setup.classList.remove('hidden');
 }
 
-E.startBtn.onclick=start;E.playPause.onclick=mainAction;
+E.startBtn.onclick=()=>start();E.playPause.onclick=mainAction;
 E.prevBtn.onclick=sPrev;E.nextBtn.onclick=sNext;
 E.restartBtn.onclick=restart;E.exitBtn.onclick=exitShow;E.fsBtn.onclick=toggleFs;
 E.stage.addEventListener('click',mainAction);
+let tt=0;
+function toast(t,ms){E.toast.textContent=t;E.toast.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>{E.toast.style.opacity=0},ms||900)}
+function speedBy(d){const st=C.speed<40?Math.sign(d)*3:d;C.speed=Math.max(2,Math.min(600,Math.round(C.speed+st)));if(!+E.talkMin.value){E.speed.value=Math.min(300,C.speed);E.speedVal.textContent=E.speed.value}toast(tr('სიჩქარე: {0} px/წმ',C.speed));saveSettings()}
 const onKey=e=>{
  if(!E.stage.classList.contains('on'))return;
  const cr=isCredits(),k=e.key;
- if(k===' '){e.preventDefault();mainAction()}
- else if(k==='ArrowRight'){e.preventDefault();cr?C.speed=Math.min(300,C.speed+10):sNext()}
- else if(k==='ArrowLeft'){e.preventDefault();cr?C.speed=Math.max(10,C.speed-10):sPrev()}
+ if(E.blk.classList.contains('on')&&!(k==='b'||k==='B'||k==='.'||k==='Escape'))return;
+ if(k==='b'||k==='B'||k==='.'){e.preventDefault();toggleBlack();return}
+ if(k==='s'||k==='S'){e.preventDefault();secToggle();return}
+ if(k==='['){e.preventDefault();secStep(-1);return}
+ if(k===']'){e.preventDefault();secStep(1);return}
+ if(k==='PageDown'){e.preventDefault();cr?mainAction():sNext();return}
+ if(k==='PageUp'){e.preventDefault();if(cr){E.credits.scrollTop=Math.max(0,E.credits.scrollTop-C.speed*5);C.pos=C.set=E.credits.scrollTop;toast(tr('◀ {0} წმ',5))}else sPrev();return}
+ if(k==='Tab'){e.preventDefault();switchTo(plIdx()+(e.shiftKey?-1:1))}
+ else if(/^[1-9]$/.test(k)){if(playlist().length>1){e.preventDefault();switchTo(+k-1)}}
+ else if(k===' '||k==='Enter'){e.preventDefault();mainAction()}
+ else if(k==='ArrowRight'){e.preventDefault();cr?speedBy(10):sNext()}
+ else if(k==='ArrowLeft'){e.preventDefault();cr?speedBy(-10):sPrev()}
  else if(k==='r'||k==='R'){e.preventDefault();restart()}
  else if(k==='f'||k==='F'){e.preventDefault();toggleFs()}
  else if(k==='Escape'){e.preventDefault();exitShow()}
@@ -422,19 +948,21 @@ function monSetActive(){
  const sp=g[0];E.monInner.style.transform=`translateY(${360-(sp.offsetTop+sp.offsetHeight/2)}px)`;
 }
 function monRender(){
+ const wc=((CUR&&!CUR.ed&&CUR.type==='text'?CUR.text:E.editor.innerText).match(/\S+/g)||[]).length;
+ E.stats.textContent=E.mode.value==='pdf'?(PDFD?tr('PDF · {0} გვერდი',PDFD.n):''):tr('{0} სიტყვა · დაახლოებით {1} წთ (130 სიტყვა/წთ)',wc,Math.max(1,Math.round(wc/130)));
  const m=E.mode.value,sc=E.monScreen,inn=E.monInner,cols=m==='credits'?+E.columns.value:1;
  sc.style.background=E.bg.value;sc.style.color=E.fg.value;sc.style.fontFamily=FONTS[E.fontFamily.value];
  sc.style.fontSize=E.fontSize.value+'px';sc.style.textAlign=E.align.value;
- inn.innerHTML=E.editor.innerHTML;
+ inn.innerHTML=m==='pdf'?(PDFD?`<img src="${PDFD.thumb}" style="display:block;margin:0 auto;width:${12.8*E.pdfWidth.value}px;${E.pdfInvert.checked?'filter:invert(1) hue-rotate(180deg)':''}">`:''):srcHtml();
  inn.style.columnCount=cols;inn.style.columnGap=cols>1?'64px':'0';
- inn.style.padding=m==='credits'?'40px 64px':'0 100px';inn.style.transition=m==='credits'?'none':'';
- if(m==='credits'){M.groups=[];stripBrackets(inn);inn.style.transform=`translateY(${-M.pos}px)`;E.monMeta.textContent='ტიტრები · 16:9'}
- else{M.groups=wrapSentences(inn);M.idx=Math.min(M.idx,Math.max(0,M.groups.length-1));monSetActive();E.monMeta.textContent=`სუბტიტრები · ${M.groups.length} წინადადება`}
+ inn.style.padding=m==='credits'?'40px 64px':m==='pdf'?'40px 0':'0 100px';inn.style.transition=m==='credits'||m==='pdf'?'none':'';
+ if(m==='credits'||m==='pdf'){M.groups=[];if(m==='credits'){prepSections(inn,E.secShow.value==='1');stripBrackets(inn)}inn.style.transform=`translateY(${-M.pos}px)`;E.monMeta.textContent=m==='pdf'?tr('PDF დოკუმენტი'):tr('ტიტრები · 16:9')}
+ else{prepSections(inn,false);M.groups=wrapSentences(inn);M.idx=Math.min(M.idx,Math.max(0,M.groups.length-1));monSetActive();E.monMeta.textContent=E.mode.value==='paragraph'?tr('აბზაცები · {0} აბზაცი',M.groups.length):tr('სუბტიტრები · {0} წინადადება',M.groups.length)}
 }
 function monLoop(t){
  if(!M.play)return;
  const dt=Math.min(.25,(t-(M.last||t))/1000);M.last=t;
- if(E.mode.value==='credits'){
+ if(E.mode.value==='credits'||E.mode.value==='pdf'){
   const max=Math.max(0,E.monInner.scrollHeight-680);
   M.pos+=(+E.speed.value)*dt;if(M.pos>max)M.pos=0;
   E.monInner.style.transform=`translateY(${-M.pos}px)`;
@@ -443,26 +971,359 @@ function monLoop(t){
   if(M.t>=(+E.autoAdvance.value||3)&&M.groups.length){
    M.t=0;M.idx=(M.idx+1)%M.groups.length;monSetActive();
    const ef=E.entryEffect.value,kf=XF[ef]||KF[ef];
-   if(kf)M.groups[M.idx].forEach(sp=>{if(XF[ef])sp.style.display='inline-block';sp.animate(kf,{duration:+E.effectDur.value,easing:'ease-out'}).onfinish=()=>{sp.style.display=''}});
+   if(kf)M.groups[M.idx].forEach(sp=>{if(XF[ef]&&sp.tagName==='SPAN')sp.style.display='inline-block';sp.animate(kf,{duration:+E.effectDur.value,easing:'ease-out'}).onfinish=()=>{sp.style.display=''}});
   }
  }
  M.raf=requestAnimationFrame(monLoop);
 }
 E.monPlay.onclick=()=>{
- M.play=!M.play;M.last=0;M.t=0;E.monPlay.textContent=M.play?'■ გაჩერება':'▶ ტესტი';
+ M.play=!M.play;M.last=0;M.t=0;E.monPlay.textContent=tr(M.play?'■ გაჩერება':'▶ ტესტი');
  if(M.play)M.raf=requestAnimationFrame(monLoop);else{cancelAnimationFrame(M.raf);M.pos=0;monRender()}
 };
 let mq=0;
 const monUpdate=()=>{cancelAnimationFrame(mq);mq=requestAnimationFrame(()=>{if(!M.play)M.pos=0;monRender()})};
 E.setup.addEventListener('input',monUpdate);E.setup.addEventListener('change',monUpdate);
 
+/* ===== Files: Word / PDF / TXT ===== */
+let PDFD=null;
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/',LIBS={mammoth:CDN+'mammoth/1.6.0/mammoth.browser.min.js',pdf:CDN+'pdf.js/3.11.174/pdf.min.js',worker:CDN+'pdf.js/3.11.174/pdf.worker.min.js',jszip:CDN+'jszip/3.10.1/jszip.min.js'};
+const loadScript=u=>new Promise((res,rej)=>{const t=document.createElement('script');t.src=u;t.onload=res;t.onerror=()=>rej(new Error(tr('ბიბლიოთეკა ვერ ჩაიტვირთა')));document.head.appendChild(t)});
+const LOCAL={mammoth:'vendor/mammoth.browser.min.js',pdf:'vendor/pdf.min.js',worker:'vendor/pdf.worker.min.js',jszip:'vendor/jszip.min.js'};
+const loadLib=async k=>{try{await loadScript(LOCAL[k])}catch(e){await loadScript(LIBS[k])}};
+const setMode=v=>{E.mode.value=v;E.mode.dispatchEvent(new Event('change',{bubbles:true}))};
+async function getPdfLib(){
+ if(!window.pdfjsLib)await loadLib('pdf');
+ const g=pdfjsLib.GlobalWorkerOptions;
+ const gw=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return URL.createObjectURL(await r.blob())};
+ if(!g.workerSrc){try{g.workerSrc=await gw(LOCAL.worker)}catch(e){try{g.workerSrc=await gw(LIBS.worker)}catch(e2){g.workerSrc=LIBS.worker}}}
+ return pdfjsLib;
+}
+function putHtml(h){ // ჩანაცვლება Undo-ს მხარდაჭერით (Ctrl+Z)
+ E.editor.focus();document.execCommand('selectAll');
+ if(!document.execCommand('insertHTML',false,h))E.editor.innerHTML=h;
+ getSelection().removeAllRanges();E.editor.scrollTop=0;
+}
+const EDS={ed:true,type:'text',name:'ტექსტი (რედაქტორი)',icon:'✍',info:''};
+let CUR=EDS,SRC=[],LASTTXT='credits',PICK=0,swT=0;
+const srcHtml=()=>CUR&&!CUR.ed&&CUR.type==='text'?CUR.html:E.editor.innerHTML;
+const playlist=()=>(E.editor.textContent.trim()||!SRC.length?[EDS]:[]).concat(SRC);
+const plIdx=()=>Math.max(0,playlist().indexOf(CUR));
+function renderSrc(){
+ E.srcList.hidden=!SRC.length;
+ E.srcList.innerHTML=[EDS,...SRC].map((s,i)=>`<div class="src${s===CUR?' on':''}" data-i="${i}"><span>${s.icon}</span><b>${esc(tr(s.name))}</b><small>${infoOf(s)}</small>${s.ed?'':(s.type==='text'?'<button type="button" data-a="edit" title="'+tr('რედაქტორში გადატანა')+'">✎</button>':'')+'<button type="button" data-a="del" title="'+tr('წაშლა')+'">✕</button>'}</div>`).join('');
+}
+function pick(s){
+ if(CUR&&CUR.type==='pdf'){CUR.from=E.pdfFrom.value;CUR.to=E.pdfTo.value;if(CUR.pd.io)CUR.pd.io.disconnect()}
+ CUR=s;PICK=1;
+ if(s.type==='pdf'){PDFD=s.pd;E.pdfFrom.max=E.pdfTo.max=s.pd.n;E.pdfFrom.value=s.from||1;E.pdfTo.value=s.to||s.pd.n;setMode('pdf')}
+ else if(E.mode.value==='pdf')setMode(LASTTXT);
+ PICK=0;renderSrc();monUpdate();
+}
+E.mode.addEventListener('change',()=>{if(E.mode.value!=='pdf'){LASTTXT=E.mode.value;if(!PICK&&CUR.type==='pdf')pick(EDS)}});
+E.srcList.onclick=e=>{
+ const row=e.target.closest('.src');if(!row)return;
+ const s=[EDS,...SRC][+row.dataset.i],a=e.target.closest('button');
+ if(a&&a.dataset.a==='del'){if(s.pd&&s.pd.doc)s.pd.doc.destroy();SRC.splice(SRC.indexOf(s),1);if(CUR===s)pick(EDS);else renderSrc();return}
+ if(a&&a.dataset.a==='edit'){putHtml(s.html);SRC.splice(SRC.indexOf(s),1);pick(EDS);return}
+ pick(s);
+};
+async function pptxHtml(buf){
+ if(!window.JSZip)await loadLib('jszip');
+ const z=await JSZip.loadAsync(buf),num=n=>+n.match(/(\d+)\.xml$/)[1];
+ const rd=async n=>z.file(n)?new DOMParser().parseFromString(await z.file(n).async('string'),'application/xml'):null;
+ const paras=x=>x?[...x.getElementsByTagName('a:p')].map(p=>[...p.getElementsByTagName('a:t')].map(t=>t.textContent).join('').trim()).filter(Boolean):[];
+ const names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>num(a)-num(b));
+ let out='',k=0;
+ for(const n of names){
+  k++;const lines=paras(await rd(n)),rel=z.file(n.replace('slides/','slides/_rels/')+'.rels');let notes=[];
+  if(rel){const m=(await rel.async('string')).match(/notesSlides\/(notesSlide\d+\.xml)/);if(m)notes=paras(await rd('ppt/notesSlides/'+m[1])).filter(t=>!/^\d+$/.test(t))}
+  out+=`<div><b data-sl>${tr('სლაიდი {0}',k)}</b></div>`+lines.map(t=>`<div>${esc(t)}</div>`).join('')+notes.map(t=>`<div><i>${esc(t)}</i></div>`).join('')+'<div><br></div>';
+ }
+ return out;
+}
+async function addFile(f){
+ const ext=(f.name.split('.').pop()||'').toLowerCase();let s;
+ if(ext==='pdf'){
+  const lib=await getPdfLib(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise,n=doc.numPages;
+  const pg=await doc.getPage(1),vp=pg.getViewport({scale:.6}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  s={type:'pdf',icon:'📄',pd:{doc,n,thumb:cv.toDataURL('image/jpeg',.7)}};
+ }else if(ext==='docx'){
+  if(!window.mammoth)await loadLib('mammoth');
+  const d=document.createElement('div');d.innerHTML=(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value;
+  d.querySelectorAll('img').forEach(i=>i.remove());s={type:'text',icon:'📝',html:sanitize(d.innerHTML)};
+ }else if(ext==='txt'){
+  s={type:'text',icon:'📝',html:(await f.text()).split(/\r?\n/).map(l=>l.trim()?`<div>${esc(l)}</div>`:'<div><br></div>').join('')};
+ }else if(ext==='pptx'){
+  s={type:'text',icon:'📊',html:await pptxHtml(await f.arrayBuffer())};
+ }else{alert(tr('მხარდაჭერილია: .docx, .pptx, .pdf, .txt. ძველი .doc/.ppt ფაილი შეინახეთ ახალ ფორმატში (.docx/.pptx).'));return null}
+ s.name=f.name;
+ if(s.type==='text'){
+  const d=document.createElement('div');d.innerHTML=s.html;s.text=d.textContent.trim();
+  if(!s.text){alert(tr('ფაილი ცარიელია: {0}',f.name));return null}
+  s.cnt=ext==='pptx'?(s.html.match(/<b data-sl>/g)||[]).length:(s.text.match(/\S+/g)||[]).length;s.kind=ext;
+ }
+ SRC.push(s);return s;
+}
+async function loadFiles(fl){
+ const added=[];
+ for(const f of fl){
+  toast(tr('{0} იტვირთება…',f.name),4000);
+  try{const s=await addFile(f);if(s)added.push(s)}
+  catch(e){alert(tr('ფაილის წაკითხვა ვერ მოხერხდა: {0}',f.name)+'\n'+e.message+'\n'+tr('Word/PowerPoint/PDF-ის წასაკითხად საჭიროა ინტერნეტი (ბიბლიოთეკა ერთხელ იტვირთება).'))}
+ }
+ if(added.length){pick(added[0]);toast(added.some(s=>s.icon==='📊')?tr('PowerPoint-იდან ტექსტი და შენიშვნები ჩაიტვირთა. სლაიდების სურათებისთვის გამოიყენეთ PDF ექსპორტი'):tr('{0} ფაილი დაემატა',added.length),added.some(s=>s.icon==='📊')?5000:1500)}
+ else renderSrc();
+}
+E.pickBtn.onclick=()=>E.fileIn.click();
+E.fileIn.onchange=()=>{const fl=[...E.fileIn.files];E.fileIn.value='';if(fl.length)loadFiles(fl)};
+E.pdfWidth.addEventListener('input',()=>{E.pdfWidthVal.textContent=E.pdfWidth.value});
+const setupOn=()=>!E.setup.classList.contains('hidden');
+document.addEventListener('dragover',e=>{if(!setupOn())return;e.preventDefault();E.drop.classList.add('over')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)E.drop.classList.remove('over')});
+document.addEventListener('drop',e=>{e.preventDefault();E.drop.classList.remove('over');if(setupOn()&&e.dataTransfer.files[0])loadFiles([...e.dataTransfer.files])});
+/* PDF → სცენა */
+async function pdfShow(d){
+ if(d._on)return;d._on=true;
+ try{
+  const pg=d._pg,v1=pg.getViewport({scale:1}),sc=d.clientWidth*Math.min(devicePixelRatio||1,2)/v1.width,vp=pg.getViewport({scale:sc});
+  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.cssText='width:100%;height:100%;display:block';
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  if(d._on)d.appendChild(cv);
+ }catch(e){d._on=false}
+}
+const pdfHide=d=>{d._on=false;d.textContent=''};
+async function pdfBuild(){
+ E.inner.textContent='';E.inner.style.padding='100vh 0 30vh';
+ const from=Math.max(1,+E.pdfFrom.value||1),to=Math.min(PDFD.n,Math.max(from,+E.pdfTo.value||PDFD.n)),w=+E.pdfWidth.value;
+ if(PDFD.io)PDFD.io.disconnect();
+ PDFD.io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?pdfShow(e.target):pdfHide(e.target)),{root:E.credits,rootMargin:'150% 0px'});
+ for(let i=from;i<=to;i++){
+  const pg=await PDFD.doc.getPage(i),v=pg.getViewport({scale:1}),d=document.createElement('div');
+  d.className='pp';d._pg=pg;
+  d.style.cssText=`width:${w}vw;aspect-ratio:${v.width}/${v.height};margin:0 auto 24px;${E.pdfInvert.checked?'filter:invert(1) hue-rotate(180deg)':''}`;
+  E.inner.appendChild(d);PDFD.io.observe(d);
+ }
+}
+const SL={i:0,els:[]},isSlides=()=>E.stage.dataset.mode==='slides';
+async function slBuild(){
+ E.inner.textContent='';E.inner.style.padding='0';SL.els=[];
+ const from=Math.max(1,+E.pdfFrom.value||1),to=Math.min(PDFD.n,Math.max(from,+E.pdfTo.value||PDFD.n));
+ for(let i=from;i<=to;i++){
+  const d=document.createElement('div');d.className='sl';d._pg=await PDFD.doc.getPage(i);d.style.display='none';
+  if(E.pdfInvert.checked)d.style.filter='invert(1) hue-rotate(180deg)';E.inner.appendChild(d);SL.els.push(d);
+ }
+}
+async function slDraw(d){
+ if(!d||d._done)return;d._done=1;
+ try{
+  const pg=d._pg,v=pg.getViewport({scale:1}),dpr=Math.min(devicePixelRatio||1,2),vp=pg.getViewport({scale:Math.min(innerWidth/v.width,innerHeight/v.height)*dpr});
+  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.cssText=`width:${vp.width/dpr}px;height:${vp.height/dpr}px`;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;d.appendChild(cv);
+ }catch(e){d._done=0}
+}
+function slGo(i){
+ const n=SL.els.length;if(!n)return;i=Math.max(0,Math.min(n-1,i));SL.i=i;
+ SL.els.forEach((e,k)=>{e.style.display=k===i?'flex':'none'});slDraw(SL.els[i]);slDraw(SL.els[i+1]);
+ E.progBar.style.width=((i+1)/n*100)+'%';
+}
+function savePos(s){if(!s||!E.stage.classList.contains('on'))return;const dm=E.stage.dataset.mode;s.pm=dm;s.pos=dm==='credits'?E.credits.scrollTop:dm==='slides'?SL.i:S.i}
+function swShow(){
+ const L=playlist();if(L.length<2){E.sw.classList.remove('on');return}
+ E.sw.innerHTML=L.map((s,i)=>`<button type="button" data-i="${i}" class="${s===CUR?'cur':''}">${i+1} · ${s.icon} ${esc(s.name.length>22?s.name.slice(0,20)+'…':s.name)}</button>`).join('');
+ E.sw.classList.add('on');E.sw.style.opacity=1;clearTimeout(swT);swT=setTimeout(()=>{E.sw.style.opacity=0},2800);
+}
+async function switchTo(i){
+ const L=playlist();if(L.length<2)return;
+ const t=L[(i%L.length+L.length)%L.length];if(t===CUR){swShow();return}
+ savePos(CUR);pick(t);swShow();await start(true);
+}
+E.sw.onclick=e=>{const b=e.target.closest('button');if(b)switchTo(+b.dataset.i)};
+E.swBtn.onclick=()=>switchTo(plIdx()+1);
+E.stage.addEventListener('mousemove',e=>{if(e.clientY<70&&playlist().length>1&&E.sw.style.opacity!=='1')swShow()});
+const CK={T:0,el:0,iv:0};let BLK={};
+const fmtT=q=>Math.floor(q/60)+':'+String(Math.floor(q%60)).padStart(2,'0');
+function autoSpeed(){
+ const T=+E.talkMin.value;if(!T)return;
+ C.speed=Math.max(2,Math.min(600,(maxScroll()-E.credits.scrollTop)/Math.max(20,T*60-CK.el)));
+ toast(tr('სიჩქარე ავტომატურად: {0} px/წმ ({1} წთ)',Math.round(C.speed),T),2500);
+}
+function ckStart(){
+ clearInterval(CK.iv);CK.T=+E.talkMin.value||0;E.clock.style.display=CK.T?'block':'none';if(!CK.T)return;
+ CK.iv=setInterval(()=>{
+  if(!E.stage.classList.contains('on'))return;
+  const dm=E.stage.dataset.mode,hold=E.cd.classList.contains('on')||E.blk.classList.contains('on');
+  if(!hold&&(dm==='credits'?C.playing:!S.paused))CK.el+=.25;
+  const mx=maxScroll(),n=S.els.length,fr=dm==='credits'?(mx>0?C.pos/mx:0):dm==='slides'?(SL.els.length?(SL.i+.5)/SL.els.length:0):(n?(S.i+.5)/n:0);
+  const d=Math.round((fr-CK.el/(CK.T*60))*CK.T*60);
+  E.clock.textContent=`${fmtT(CK.el)} / ${CK.T}:00 · ${Math.abs(d)<5?tr('დროშია'):d>0?tr('წინ ხარ +{0} წმ',d):tr('ჩამორჩები −{0} წმ',-d)}`;
+  E.clock.style.color=Math.abs(d)<5?'':d>0?'#6ee7a0':'#ff9d7a';
+ },250);
+}
+function toggleBlack(){
+ const on=!E.blk.classList.contains('on');E.blk.classList.toggle('on',on);
+ if(on){BLK={c:isCredits()&&C.playing,s:!isCredits()&&!isSlides()&&S.auto&&!S.paused};if(BLK.c)cToggle();if(BLK.s)sPause()}
+ else{if(BLK.c)cToggle();if(BLK.s)sPause();BLK={}}
+}
+function cPauseInit(){
+ const cr=E.credits.getBoundingClientRect(),ln=E.credits.scrollTop+E.credits.clientHeight*RL;
+ C.hold=0;C.pz=[...E.inner.querySelectorAll('.pm')].map(m=>{const y=m.getBoundingClientRect().top-cr.top+E.credits.scrollTop;return{y,s:+m.dataset.s,d:y<=ln}});
+}
+function readBarUpd(on,lines){
+ E.dimT.style.display=E.dimB.style.display=on?'block':'none';if(!on)return;
+ const fs=(+E.fontSize.value)*1.55*lines,top=innerHeight*RL-fs/2;
+ E.dimT.style.height=Math.max(0,top)+'px';E.dimB.style.top=(top+fs)+'px';
+}
+const secY=el=>el.getBoundingClientRect().top-E.credits.getBoundingClientRect().top+E.credits.scrollTop;
+function jumpY(y){
+ const v=Math.max(0,y-E.credits.clientHeight*RL);E.credits.scrollTop=v;C.pos=C.set=E.credits.scrollTop;
+ if(C.pz)C.pz.forEach(q=>{q.d=q.y<y-2});C.hold=0;
+}
+function sJump(i){clearT();S.run++;deact(S.i);S.i=i-1;sNext()}
+function secList(){
+ const dm=E.stage.dataset.mode;
+ if(dm==='credits')return [...E.inner.querySelectorAll('[data-sec]')].map(el=>({t:el.dataset.sec,y:()=>secY(el),go(){jumpY(this.y())}}));
+ if(dm==='slides')return [];
+ return S.els.map((g,i)=>g.sec?{t:g.sec,i,go(){sJump(i)}}:null).filter(Boolean);
+}
+const secBtnUpd=()=>{E.secBtn.style.display=secList().length?'':'none'};
+function secCur(L){
+ let c=-1;
+ if(E.stage.dataset.mode==='credits'){const ln=E.credits.scrollTop+E.credits.clientHeight*RL+2;L.forEach((s,i)=>{if(s.y()<=ln)c=i})}
+ else L.forEach((s,i)=>{if(s.i<=S.i)c=i});
+ return c;
+}
+function secStep(d){const L=secList();if(!L.length)return;const n=Math.max(0,Math.min(L.length-1,secCur(L)+d));L[n].go();toast('§ '+L[n].t,1200)}
+function secToggle(){
+ const L=secList();
+ if(!L.length){toast(tr('სექციები არ არის: დაწერეთ „# სათაური“'),2500);return}
+ if(E.secPanel.classList.contains('on')){E.secPanel.classList.remove('on');return}
+ E.secPanel.innerHTML=`<b style="color:#cfd5e6;font-size:12px;padding:2px 8px">${esc(tr('სექციები'))}</b>`+L.map((s,i)=>`<button type="button" data-i="${i}">${esc(s.t)}</button>`).join('');
+ E.secPanel.classList.add('on');
+}
+E.secPanel.onclick=e=>{const b=e.target.closest('button');if(!b)return;secList()[+b.dataset.i].go();E.secPanel.classList.remove('on')};
+E.secBtn.onclick=secToggle;
 const segSync=()=>document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===E.mode.value));
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{E.mode.value=b.dataset.v;E.mode.dispatchEvent(new Event('change',{bubbles:true}))});
 E.mode.addEventListener('change',segSync);segSync();
+const SET_IDS='mode theme fontFamily fontSize align fg bg fadeEdges autoFs wakeLock countdown speed columns guideLine splitMode autoAdvance entryEffect effectDur highlightColor autoCenter exitFx glow draw pdfWidth pdfInvert pdfSlides talkMin readBar secShow'.split(' ');
+function saveSettings(){pjSoon()}
+E.setup.addEventListener('input',saveSettings);E.setup.addEventListener('change',saveSettings);
+addEventListener('pagehide',()=>pjSnap());document.addEventListener('visibilitychange',()=>{if(document.hidden)pjSnap()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!E.stage.classList.contains('on')){e.preventDefault();start()}});
+E.credits.addEventListener('scroll',()=>{if(E.stage.classList.contains('on')&&isCredits()){const m=maxScroll();E.progBar.style.width=(m>0?E.credits.scrollTop/m*100:0)+'%'}});
+/* ===== PWA: install + offline ===== */
+let swReady=false,instPrompt=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function netUi(){
+ E.netState.textContent=tr(standalone?'დაინსტალირებული აპი':!navigator.onLine?'ოფლაინ რეჟიმი':swReady?'ოფლაინ მუშაობისთვის მზადაა':/iphone|ipad/i.test(navigator.userAgent)?'iPhone/iPad: გაზიარება → „საწყის ეკრანზე დამატება“':'');
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instPrompt=e;if(!standalone)E.installBtn.hidden=false});
+E.installBtn.onclick=async()=>{if(!instPrompt)return;instPrompt.prompt();await instPrompt.userChoice;instPrompt=null;E.installBtn.hidden=true};
+addEventListener('appinstalled',()=>{E.installBtn.hidden=true;toast(tr('აპი დაინსტალირდა'),2000)});
+addEventListener('online',netUi);addEventListener('offline',netUi);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ navigator.serviceWorker.register('sw.js').catch(()=>{});
+ navigator.serviceWorker.ready.then(()=>{swReady=true;netUi()});
+}
+netUi();
+/* ===== SRT / VTT ===== */
+function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function buildCues(){
+ const d=document.createElement('div');d.innerHTML=srcHtml();prepSections(d,false);
+ const gs=wrapSentences(d);if(!gs.length)return null;
+ const split=(t,mx)=>{const o=[];let c='';t.split(/\s+/).forEach(x=>{if(c&&(c+' '+x).length>mx){o.push(c);c=x}else c=c?c+' '+x:x});if(c)o.push(c);return o};
+ const items=gs.map(g=>({parts:split(g.map(e=>e.dataset.full).join(' '),84),pause:g.pause||0}));
+ const len=items.reduce((a,i)=>a+i.parts.join(' ').length,0),pz=items.reduce((a,i)=>a+i.pause,0),TT=+E.talkMin.value,A=+E.autoAdvance.value;
+ const per=TT?Math.max(10,TT*60-pz)/Math.max(1,len):0,out=[];let t=0;
+ items.forEach(it=>{
+  const tl=it.parts.join(' ').length,tot=TT?per*tl:A>0?A:Math.max(1.5,tl/15);
+  it.parts.forEach(p=>{const du=Math.max(.8,tot*p.length/Math.max(1,tl));out.push({a:t,b:t+du,tx:split(p,42).join('\n')});t+=du});
+  t+=it.pause;
+ });
+ return out;
+}
+const tsF=(x,c)=>{const ms=Math.round(x*1000),z=(n,l)=>String(n).padStart(l,'0');return z(Math.floor(ms/3600000),2)+':'+z(Math.floor(ms/60000)%60,2)+':'+z(Math.floor(ms/1000)%60,2)+c+z(ms%1000,3)};
+function exportSubs(vtt){
+ const c=buildCues();if(!c){alert(tr('ტექსტი ვერ მოიძებნა'));return}
+ const body=c.map((x,i)=>(vtt?'':(i+1)+'\n')+tsF(x.a,vtt?'.':',')+' --> '+tsF(x.b,vtt?'.':',')+'\n'+x.tx).join('\n\n')+'\n';
+ dl((curP().name||'subtitles').replace(/[\\/:*?"<>|]+/g,'_')+(vtt?'.vtt':'.srt'),(vtt?'WEBVTT\n\n':'')+body,'text/plain;charset=utf-8');
+}
+E.expSrt.onclick=()=>exportSubs(false);E.expVtt.onclick=()=>exportSubs(true);
+/* ===== Projects ===== */
+const PJ={list:[],cur:null};let pjT=0;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const curP=()=>PJ.list.find(p=>p.id===PJ.cur)||PJ.list[0];
+const settingsObj=()=>{const o={};SET_IDS.forEach(i=>{const e=E[i];o[i]=e.type==='checkbox'?e.checked:e.value});return o};
+function applySettings(o){SET_IDS.forEach(i=>{if(!(i in o))return;const e=E[i];if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i]})}
+const pjStore=()=>store('cueroll_projects',JSON.stringify(PJ));
+function pjSnap(){const p=curP();if(!p)return;p.html=E.editor.innerHTML;p.settings=settingsObj();p.t=Date.now();pjStore()}
+const pjSoon=()=>{clearTimeout(pjT);pjT=setTimeout(pjSnap,300)};
+const defaultHtml=()=>tr(DEFAULT_TEXT).split('\n').map(l=>l?`<div>${esc(l)}</div>`:'<div><br></div>').join('');
+function pjInit(){
+ let o=null;try{o=JSON.parse(store('cueroll_projects')||'null')}catch(e){}
+ if(o&&o.list&&o.list.length){PJ.list=o.list;PJ.cur=o.cur}
+ else{let st={};try{st=JSON.parse(store('cueroll_settings')||'{}')}catch(e){}
+  PJ.list=[{id:uid(),name:tr('ძირითადი'),html:store('credits_editor_html')||'',settings:st,t:Date.now()}];PJ.cur=PJ.list[0].id}
+ if(!curP())PJ.cur=PJ.list[0].id;
+}
+function pjLoadCur(){const p=curP();E.editor.innerHTML=p.html&&p.html.trim()?sanitize(p.html):defaultHtml();applySettings(p.settings||{});if(E.mode.value==='pdf')E.mode.value='credits'}
+function pjRender(){E.projSel.innerHTML=PJ.list.map(p=>`<option value="${p.id}"${p.id===PJ.cur?' selected':''}>${esc(p.name)}</option>`).join('')}
+function afterLoad(){LASTTXT=E.mode.value;E.pdfWidthVal.textContent=E.pdfWidth.value;E.fontSizeVal.textContent=E.fontSize.value;E.speedVal.textContent=E.speed.value;modeUI();previewStyle();segSync();pick(EDS)}
+function ask(msg,def,mode){ // mode: input (default) | confirm | info
+ mode=mode||'input';
+ return new Promise(res=>{
+  E.dlgMsg.textContent=msg;E.dlgIn.hidden=mode!=='input';E.dlgIn.value=def||'';E.dlgNo.hidden=mode==='info';E.dlg.hidden=false;
+  (mode==='input'?E.dlgIn:E.dlgOk).focus();if(mode==='input')E.dlgIn.select();
+  const done=v=>{E.dlg.hidden=true;E.dlgOk.onclick=E.dlgNo.onclick=E.dlg.onkeydown=null;res(v)};
+  E.dlgOk.onclick=()=>done(mode==='input'?E.dlgIn.value:true);E.dlgNo.onclick=()=>done(mode==='input'?null:false);
+  E.dlg.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();E.dlgOk.click()}else if(e.key==='Escape'){e.stopPropagation();E.dlgNo.hidden?E.dlgOk.click():E.dlgNo.click()}};
+ });
+}
+const menuClose=()=>{E.projMenu.hidden=true};
+E.projMenuBtn.onclick=e=>{e.stopPropagation();E.projMenu.hidden=!E.projMenu.hidden};
+E.projMenu.addEventListener('click',menuClose);
+document.addEventListener('click',e=>{if(!e.target.closest('.menuwrap'))menuClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuClose()});
+E.projDup.onclick=()=>{pjSnap();const p=curP(),n={id:uid(),name:tr('{0} (ასლი)',p.name).slice(0,80),html:p.html,settings:JSON.parse(JSON.stringify(p.settings||{})),t:Date.now()};PJ.list.push(n);PJ.cur=n.id;pjStore();pjLoadCur();pjRender();afterLoad()};
+E.projSel.onchange=()=>{pjSnap();PJ.cur=E.projSel.value;pjStore();pjLoadCur();afterLoad()};
+E.projNew.onclick=async()=>{const n=await ask(tr('პროექტის სახელი'),tr('ახალი პროექტი'));if(!n||!n.trim())return;pjSnap();const p={id:uid(),name:n.trim().slice(0,80),html:'',settings:settingsObj(),t:Date.now()};PJ.list.push(p);PJ.cur=p.id;pjStore();pjLoadCur();pjRender();afterLoad()};
+E.projRename.onclick=async()=>{const p=curP(),n=await ask(tr('პროექტის სახელი'),p.name);if(!n||!n.trim())return;p.name=n.trim().slice(0,80);pjStore();pjRender()};
+E.projDel.onclick=async()=>{if(PJ.list.length<2){await ask(tr('ბოლო პროექტს ვერ წაშლით'),'','info');return}const p=curP();if(!await ask(tr('წაშლა: „{0}“?',p.name),'','confirm'))return;PJ.list=PJ.list.filter(x=>x!==p);PJ.cur=PJ.list[0].id;pjStore();pjLoadCur();pjRender();afterLoad()};
+E.projExp.onclick=()=>{pjSnap();dl('cueroll-projects.json',JSON.stringify({app:'CueRoll',v:1,list:PJ.list},null,1),'application/json')};
+E.projImp.onclick=()=>E.projFile.click();
+E.projFile.onchange=async()=>{
+ const f=E.projFile.files[0];E.projFile.value='';if(!f)return;
+ try{const o=JSON.parse(await f.text()),arr=Array.isArray(o)?o:o.list||[o],ok=arr.filter(p=>p&&typeof p.html==='string');if(!ok.length)throw 0;
+  pjSnap();ok.forEach(p=>PJ.list.push({id:uid(),name:String(p.name||f.name).slice(0,80),html:p.html,settings:p.settings||{},t:Date.now()}));
+  PJ.cur=PJ.list[PJ.list.length-ok.length].id;pjStore();pjLoadCur();pjRender();afterLoad();toast(tr('იმპორტირებულია: {0}',ok.length),2000)}
+ catch(e){ask(tr('JSON ფაილი ვერ წაიკითხა'),'','info')}
+};
+/* ===== i18n ===== */
+const GEO=/[\u10A0-\u10FF]/,TRN=new WeakMap();let KEYS=null;
+const infoOf=s=>s.ed?'':s.type==='pdf'?tr('{0} გვერდი',s.pd.n):s.kind==='pptx'?tr('{0} სლაიდი',s.cnt):tr('{0} სიტყვა',s.cnt);
+function langKeys(){if(!KEYS){KEYS=new Set();Object.values(LG).forEach(l=>Object.keys(l.s).forEach(k=>KEYS.add(k)))}return KEYS}
+function initLang(){const s=store('cueroll_lang');if(s&&LG[s])return s;const n=(navigator.language||'').slice(0,2);return LG[n]?n:LG.en?'en':'ka'}
+function buildLang(){
+ E.langSel.innerHTML=['ka',...Object.keys(LG).filter(k=>k!=='ka')].map(k=>`<option value="${k}">${esc(LG[k].name)}</option>`).join('');
+ E.langSel.value=LANG;E.langSel.onchange=()=>{LANG=E.langSel.value;store('cueroll_lang',LANG);applyLang()};
+}
+function applyLang(){
+ const d=(LG[LANG]&&LG[LANG].s)||{},kk=langKeys();document.documentElement.lang=LANG;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('[data-ih],script,style,#editor,#inner,#monInner')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){
+  let o=TRN.get(n);
+  if(o===undefined){const t=n.textContent.trim();o=(GEO.test(t)||kk.has(t))?t:null;TRN.set(n,o)}
+  if(o){const v=n.textContent,a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];n.textContent=a+(d[o]||o)+b}
+ }
+ document.querySelectorAll('[title]').forEach(el=>{if(el._t===undefined){const t=el.getAttribute('title');el._t=(GEO.test(t)||kk.has(t))?t:null}if(el._t)el.title=d[el._t]||el._t});
+ document.querySelectorAll('[data-ih]').forEach(el=>{if(el._h===undefined)el._h=el.innerHTML;el.innerHTML=d['ih:'+el.dataset.ih]||el._h});
+ const T0='CueRoll · ტიტრები, ტელეპრომპტერი, სუბტიტრები';document.title=d[T0]||T0;
+ renderSrc();pjRender();monRender();netUi();E.monPlay.textContent=tr(M.play?'■ გაჩერება':'▶ ტესტი');E.langSel.value=LANG;
+}
 /* ===== Init ===== */
-const savedHtml=store('credits_editor_html');
-E.editor.innerHTML=savedHtml&&savedHtml.trim()?sanitize(savedHtml):DEFAULT_TEXT.split('\n').map(l=>l?`<div>${esc(l)}</div>`:'<div><br></div>').join('');
-modeUI();previewStyle();E.editor.focus();
-new ResizeObserver(monFit).observe(E.monWrap);monFit();monRender();
+LANG=initLang();pjInit();pjLoadCur();LASTTXT=E.mode.value;E.pdfWidthVal.textContent=E.pdfWidth.value;E.fontSizeVal.textContent=E.fontSize.value;E.speedVal.textContent=E.speed.value;
+modeUI();previewStyle();segSync();E.editor.focus();pjRender();buildLang();
+new ResizeObserver(monFit).observe(E.monWrap);monFit();monRender();applyLang();
 })();
 </script></body></html>
